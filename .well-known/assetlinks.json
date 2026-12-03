@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ugurdemiroz.hookahmap",
+      "sha256_cert_fingerprints": [
+        "10:57:FC:50:0A:14:69:95:28:C2:6C:22:6F:36:06:F5:BA:A8:58:0B:EA:01:A7:76:23:04:FB:EC:34:2F:7F:F2"
+      ]
+    }
+  }
+]

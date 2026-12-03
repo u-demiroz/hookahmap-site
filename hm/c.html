@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HookahMap</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/hm/style.css">
+<script src="/hm/config.js"></script><script src="/hm/hm.js"></script></head>
+<body><main><a class="logo" href="/">HookahMap</a><div id="app"></div></main><script>
+(() => {
+  const { T, el, lastSegment, storeLinks } = HM; const app = document.getElementById('app');
+  const tok = lastSegment(); const ok = /^[0-9a-f]{32}$/i.test(tok);
+  app.append(el('h1', {}, 'HookahMap'), el('p', {}, T.checkin), ok ? el('a', { class: 'btn', href: `hookahmap://c/${tok}` }, T.open) : null, storeLinks());
+})();
+</script></body></html>

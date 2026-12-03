@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HookahMap</title><meta name="robots" content="index,follow"><link rel="stylesheet" href="/hm/style.css">
+<script src="/hm/config.js"></script><script src="/hm/hm.js"></script></head>
+<body><main><a class="logo" href="/">HookahMap</a><div id="app"></div></main><script>
+(async () => {
+  const { T, rpc, el, UUID, lastSegment, badge, storeLinks } = HM; const app = document.getElementById('app');
+  const id = lastSegment(); if (!UUID.test(id)) { app.append(el('p', {}, T.notFound)); return; }
+  try {
+    const C = window.HM_CONFIG;
+    const r = await fetch(`${C.supabaseUrl}/rest/v1/venues_v?id=eq.${id}&select=name,address,city_name,verification,rating_avg,tags`, { headers: { apikey: C.publishableKey } });
+    const [v] = await r.json();
+    if (!v) { app.append(el('p', {}, T.notFound)); return; }
+    document.title = `${v.name} — HookahMap`;
+    app.append(el('h1', {}, v.name), el('div', { class: 'muted' }, [v.address, v.city_name].filter(Boolean).join(' · ')),
+      el('div', { class: 'badge' }, badge(v.verification) + (v.rating_avg ? ` · ★ ${v.rating_avg}` : '')),
+      el('a', { class: 'btn', href: `hookahmap://venue/${id}` }, T.open), storeLinks());
+  } catch { app.append(el('p', {}, T.error)); }
+})();
+</script></body></html>

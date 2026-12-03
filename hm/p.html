@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HookahMap</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/hm/style.css">
+<script src="/hm/config.js"></script><script src="/hm/hm.js"></script></head>
+<body><main><a class="logo" href="/">HookahMap</a><div id="app"></div></main><script>
+(async () => {
+  const { T, rpc, el, UUID, lastSegment, badge, storeLinks, voterKey } = HM; const app = document.getElementById('app');
+  const id = lastSegment(); if (!UUID.test(id)) { app.append(el('p', {}, T.notFound)); return; }
+  const key = voterKey(); let name = '';
+  async function render() {
+    let p; try { p = await rpc('poll_view', { p_poll: id, p_voter_key: key }); } catch { app.replaceChildren(el('p', {}, T.error)); return; }
+    if (!p) { app.replaceChildren(el('p', {}, T.notFound)); return; }
+    document.title = `${p.title} — HookahMap`;
+    const input = el('input', { placeholder: T.name, maxlength: '30', value: name }); input.addEventListener('input', (e) => (name = e.target.value));
+    const kids = [el('h1', {}, p.title), el('div', { class: 'muted' }, p.closed ? T.closed : `${p.total} ${T.votes}`)];
+    if (!p.closed) kids.push(input);
+    for (const o of p.options) {
+      const mine = p.my_vote === o.venue_id; const pct = p.total ? Math.round((100 * o.votes) / p.total) : 0;
+      const bar = el('div', { class: 'bar' }, el('i', { style: `width:${pct}%` }));
+      const btn = p.closed ? null : el('button', { class: mine ? 'btn' : 'btn sec', onclick: async () => {
+        try { await rpc('vote_poll', { p_poll: id, p_venue: o.venue_id, p_voter_key: key, p_name: name.trim() || null }); } catch { alert(T.error); }
+        render(); } }, mine ? T.yourVote : T.vote);
+      kids.push(el('div', { class: 'card' + (mine ? ' mine' : '') }, el('strong', {}, o.name), el('div', { class: 'badge' }, badge(o.verification)), bar,
+        el('div', { class: 'muted' }, `${o.votes} ${T.votes}${o.voters.length ? ' · ' + o.voters.join(', ') : ''}`), btn));
+    }
+    kids.push(el('div', { class: 'card' }, el('a', { class: 'btn sec', href: `hookahmap://p/${id}` }, T.open), storeLinks()));
+    app.replaceChildren(...kids);
+  }
+  render(); setInterval(render, 15000);
+})();
+</script></body></html>

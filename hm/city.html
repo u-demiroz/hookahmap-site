@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HookahMap</title><meta name="robots" content="index,follow"><link rel="stylesheet" href="/hm/style.css">
+<script src="/hm/config.js"></script><script src="/hm/hm.js"></script></head>
+<body><main><a class="logo" href="/">HookahMap</a><div id="app"></div></main><script>
+(async () => {
+  const { T, rpc, el, lastSegment, badge, storeLinks } = HM; const app = document.getElementById('app');
+  const slug = lastSegment(); if (!/^[a-z0-9-]{1,64}$/.test(slug)) { app.append(el('p', {}, T.notFound)); return; }
+  try {
+    const d = await rpc('city_page', { p_slug: slug });
+    if (!d) { app.append(el('p', {}, T.notFound)); return; }
+    document.title = `Hookah lounges in ${d.city.name} — HookahMap`;
+    app.append(el('h1', {}, d.city.name), storeLinks(),
+      el('ul', {}, ...d.venues.map((v) => el('li', { class: 'card' }, el('a', { href: `/venue/${v.id}` }, el('strong', {}, v.name)), el('div', { class: 'badge' }, badge(v.verification) + (v.rating_avg ? ` · ★ ${v.rating_avg}` : '')), v.address ? el('div', { class: 'muted' }, v.address) : null))));
+  } catch { app.append(el('p', {}, T.error)); }
+})();
+</script></body></html>

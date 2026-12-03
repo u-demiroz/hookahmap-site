@@ -1,0 +1,37 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "723E3F62A3.com.ugurdemiroz.hookahmap"
+        ],
+        "components": [
+          {
+            "/": "/venue/*",
+            "comment": "Venue pages"
+          },
+          {
+            "/": "/city/*",
+            "comment": "City pages"
+          },
+          {
+            "/": "/trip/*",
+            "comment": "Private trips (app enforces auth)"
+          },
+          {
+            "/": "/claim/*",
+            "comment": "Venue claim (app enforces auth)"
+          },
+          {
+            "/": "/c/*",
+            "comment": "Venue QR check-in (app enforces auth)"
+          },
+          {
+            "/": "/p/*",
+            "comment": "Group vote"
+          }
+        ]
+      }
+    ]
+  }
+}

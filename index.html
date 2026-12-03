@@ -1,482 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HookahMap — Find Hookah Lounges Near You</title>
-  <meta name="description" content="Discover the best hookah lounges and shisha bars near you. Explore, rate, and save your favorites.">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #F5EFE6;
-      color: #2C1A0E;
-      min-height: 100vh;
-    }
-
-    /* Lang switcher */
-    .lang-bar {
-      position: fixed;
-      top: 16px;
-      right: 20px;
-      display: flex;
-      gap: 6px;
-      z-index: 10;
-    }
-    .lang-btn {
-      background: rgba(245,239,230,0.85);
-      border: 1px solid rgba(139,94,60,0.2);
-      border-radius: 8px;
-      color: #9B7B5B;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all 0.15s;
-    }
-    .lang-btn:hover, .lang-btn.active {
-      background: rgba(139,94,60,0.1);
-      border-color: rgba(139,94,60,0.5);
-      color: #8B5E3C;
-    }
-
-    /* Hero */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 20px;
-      background: radial-gradient(ellipse at 50% 0%, #EDE0CC 0%, #F5EFE6 70%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(139,94,60,0.06) 0%, transparent 70%);
-      top: -100px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
-
-    .logo {
-      width: 120px;
-      height: 120px;
-      border-radius: 28px;
-      margin-bottom: 28px;
-      box-shadow: 0 20px 60px rgba(139,94,60,0.15);
-    }
-
-    h1 {
-      font-size: 3.2rem;
-      font-weight: 700;
-      letter-spacing: -1px;
-      color: #8B5E3C;
-      margin-bottom: 12px;
-    }
-
-    .tagline {
-      font-size: 1.2rem;
-      color: #9B7B5B;
-      margin-bottom: 40px;
-      max-width: 420px;
-      line-height: 1.6;
-    }
-
-    .app-store-btn {
-      display: inline-block;
-      margin-bottom: 60px;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .app-store-btn:hover { transform: scale(1.05); opacity: 0.9; }
-    .app-store-btn img { height: 54px; }
-
-    /* Features */
-    .features {
-      display: flex;
-      gap: 24px;
-      justify-content: center;
-      flex-wrap: wrap;
-      max-width: 700px;
-    }
-
-    .feature {
-      background: rgba(139,94,60,0.06);
-      border: 1px solid rgba(139,94,60,0.15);
-      border-radius: 16px;
-      padding: 24px 28px;
-      text-align: center;
-      width: 180px;
-    }
-    .feature .icon { font-size: 2rem; margin-bottom: 10px; }
-    .feature .title { font-size: 0.95rem; font-weight: 600; color: #8B5E3C; margin-bottom: 4px; }
-    .feature .desc { font-size: 0.82rem; color: #9B7B5B; line-height: 1.4; }
-
-    /* Section */
-    .section {
-      padding: 80px 20px;
-      text-align: center;
-      background: #EDE8DF;
-    }
-    .section h2 { font-size: 2rem; color: #8B5E3C; margin-bottom: 16px; }
-    .section p {
-      color: #9B7B5B;
-      max-width: 500px;
-      margin: 0 auto;
-      line-height: 1.7;
-      font-size: 1rem;
-    }
-
-    /* Review cards */
-    .review-card {
-      background: linear-gradient(145deg, rgba(139,94,60,0.07) 0%, rgba(139,94,60,0.02) 100%);
-      border: 1px solid rgba(139,94,60,0.15);
-      border-radius: 20px;
-      padding: 22px 24px;
-      text-align: left;
-      width: 270px;
-      flex-shrink: 0;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .review-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(139,94,60,0.10);
-    }
-    .review-card::before {
-      content: '"';
-      position: absolute;
-      top: -10px;
-      right: 16px;
-      font-size: 6rem;
-      color: rgba(139,94,60,0.07);
-      font-family: Georgia, serif;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .review-stars { color: #8B5E3C; font-size: 0.95rem; margin-bottom: 10px; letter-spacing: 2px; }
-    .review-title { font-size: 0.95rem; font-weight: 700; color: #5C3A1E; margin-bottom: 10px; line-height: 1.3; }
-    .review-body { font-size: 0.83rem; color: #9B7B5B; line-height: 1.6; margin-bottom: 14px; }
-    .review-meta {
-      font-size: 0.75rem;
-      color: #B8956A;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .review-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(139,94,60,0.15);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #8B5E3C;
-      flex-shrink: 0;
-    }
-    .review-author { color: #7A5535; font-weight: 600; }
-    .review-date { color: #B8956A; }
-
-    /* Footer */
-    footer {
-      background: #E5DDD4;
-      padding: 30px 20px;
-      text-align: center;
-      color: #B8956A;
-      font-size: 0.85rem;
-    }
-    footer a { color: #9B7B5B; text-decoration: none; }
-    footer a:hover { color: #8B5E3C; }
-    footer .sep { margin: 0 10px; }
-    .city-chip {
-      background: rgba(139,94,60,0.08);
-      border: 1px solid rgba(139,94,60,0.2);
-      border-radius: 32px;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.95rem;
-      color: #5C3A1E;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .city-chip:hover { background: rgba(139,94,60,0.16); transform: translateY(-2px); }
-    .city-chip .city-name { font-weight: 600; }
-    .city-chip .city-count { color: #8B5E3C; font-size: 0.85rem; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B0B0D"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap"><link rel="stylesheet" href="/assets/site.css"><script src="/hm/config.js" defer></script><script src="/assets/site.js" defer></script>
+<title>HookahMap — Hookah lounge guide: verified venues worldwide</title>
+<meta name="description" content="Find verified hookah lounges in 145 countries. See what's open now, know the vibe before you go, plan your trip. Free on iOS and Android.">
+<link rel="canonical" href="https://www.hookahmap.app/">
+<meta property="og:title" content="HookahMap — Find the right place, wherever you are"><meta property="og:description" content="Verified hookah lounges in 145 countries."><meta property="og:image" content="https://www.hookahmap.app/logo.jpg"><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"HookahMap","operatingSystem":"iOS, Android","applicationCategory":"TravelApplication","offers":{"@type":"Offer","price":"0"},"url":"https://www.hookahmap.app/"}</script>
 </head>
 <body>
-
-  <div style="position:fixed;top:16px;left:20px;z-index:10;">
-    <a href="/blog/" style="background:rgba(245,239,230,0.85);border:1px solid rgba(139,94,60,0.2);border-radius:8px;color:#8B5E3C;font-size:0.8rem;font-weight:600;padding:5px 11px;text-decoration:none;backdrop-filter:blur(8px);">Blog</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/mark-gold.png" alt="" width="30" height="30">HookahMap</a><nav class="nav"><a class="hide-sm" href="/cities.html" data-i18n="navCities">Cities</a><a class="hide-sm" href="/#owners" data-i18n="navOwners">For venues</a><div class="langs" role="group" aria-label="Language"><button data-lang="tr">TR</button><button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="ar">AR</button></div></nav></div></header>
+<main>
+<section class="hero"><div class="wrap grid">
+  <div>
+    <p class="label" data-i18n="heroLabel">The hookah venue guide</p>
+    <h1 class="display-xl" data-i18n="heroTitle">Find the right place, wherever you are.</h1>
+    <p class="lead" data-i18n="heroLead"></p>
+    <div class="stores">
+  <a class="store" href="https://apps.apple.com/app/id6760507169" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small data-i18n="appStoreSmall">Download on the</small><b>App Store</b></span></a>
+  <a class="store" href="https://play.google.com/store/apps/details?id=com.ugurdemiroz.hookahmap" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small data-i18n="playSmall">Get it on</small><b>Google Play</b></span></a>
+</div>
+    <p class="counter"><b id="count">73,000+</b><span data-i18n="counter">venues in 145 countries</span></p>
   </div>
+  <div class="hero-art"><img src="/assets/mark-gold.png" alt="HookahMap" width="256" height="256"></div>
+</div></section>
 
-  <div class="lang-bar">
-    <button class="lang-btn active" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" onclick="setLang('tr')">TR</button>
-    <button class="lang-btn" onclick="setLang('es')">ES</button>
-    <button class="lang-btn" onclick="setLang('ar')">AR</button>
+<section class="hairline"><div class="wrap">
+  <p class="label" data-i18n="whyLabel">Why HookahMap</p>
+  <h2 class="display" data-i18n="whyTitle">Everything to know before you go.</h2>
+  <div class="cards"><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p></div><div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><h3 data-i18n="f4t"></h3><p data-i18n="f4d"></p></div></div>
+</div></section>
+
+<section class="hairline"><div class="wrap split">
+  <div>
+    <p class="label" data-i18n="howLabel">Verification</p>
+    <h2 class="display" data-i18n="howTitle">What are the badges based on?</h2>
+    <p class="lead" style="margin-top:16px" data-i18n="howLead"></p>
+    <div class="badges"><span class="badge v"><i></i><span data-i18n="bV">Verified</span></span><span class="badge l"><i></i><span data-i18n="bL">Likely</span></span><span class="badge u"><i></i><span data-i18n="bU">Unverified</span></span></div>
   </div>
+  <ol class="steps">
+    <li><b>1</b><p><strong data-i18n="s1t"></strong><span data-i18n="s1d"></span></p></li>
+    <li><b>2</b><p><strong data-i18n="s2t"></strong><span data-i18n="s2d"></span></p></li>
+    <li><b>3</b><p><strong data-i18n="s3t"></strong><span data-i18n="s3d"></span></p></li>
+  </ol>
+</div></section>
 
-  <div class="hero">
-    <img src="logo.jpg" alt="HookahMap" class="logo">
-    <h1>HookahMap</h1>
-    <div style="display:flex;align-items:baseline;gap:6px;justify-content:center;margin-bottom:8px">
-      <span id="hero-counter" style="font-size:2.4rem;font-weight:800;color:#8B5E3C;letter-spacing:-1px;font-variant-numeric:tabular-nums">73,000+</span>
-      <span style="font-size:1.1rem;font-weight:600;color:#9B7B5B" id="hero-counter-label">venues worldwide</span>
+<section class="hairline"><div class="wrap">
+  <p class="label" data-i18n="citiesLabel">Cities</p>
+  <h2 class="display" data-i18n="citiesTitle">Cities with the most venues</h2>
+  <ul class="cities" id="top-cities"></ul>
+  <p style="margin-top:24px"><a class="btn secondary" href="/cities.html" data-i18n="allCities">All cities</a></p>
+</div></section>
+
+<section class="hairline" id="owners"><div class="wrap">
+  <div class="owner">
+    <div>
+      <p class="label" data-i18n="ownLabel">For venue owners</p>
+      <h2 class="display" style="margin:12px 0 20px" data-i18n="ownTitle"></h2>
+      <ul class="ticks"><li data-i18n="own1"></li><li data-i18n="own2"></li><li data-i18n="own3"></li><li data-i18n="own4"></li></ul>
     </div>
-    <p class="tagline" id="tagline">Discover the best hookah lounges and shisha bars near you — anywhere in the world.</p>
-
-    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:60px">
-      <a href="https://apps.apple.com/tr/app/hookahmap/id6760507169" class="app-store-btn" style="margin-bottom:0">
-        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" id="store-badge" style="height:44px">
-      </a>
-      <a href="https://play.google.com/store/apps/details?id=com.ugurdemiroz.hookahmap" class="app-store-btn" style="margin-bottom:0" id="play-btn">
-        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" id="play-badge" style="height:65px">
-      </a>
-    </div>
-
-    <div class="features">
-      <div class="feature">
-        <div class="icon">📍</div>
-        <div class="title" id="f1-title">Explore</div>
-        <div class="desc" id="f1-desc">Find the nearest lounges based on your location</div>
-      </div>
-      <div class="feature">
-        <div class="icon">⭐</div>
-        <div class="title" id="f2-title">Rate</div>
-        <div class="desc" id="f2-desc">Leave reviews, give ratings, fill out surveys</div>
-      </div>
-      <div class="feature">
-        <div class="icon">❤️</div>
-        <div class="title" id="f3-title">Favorites</div>
-        <div class="desc" id="f3-desc">Save the places you love for later</div>
-      </div>
+    <div>
+      <p style="color:var(--ink-dim);margin-bottom:16px" data-i18n="ownCta"></p>
+      <a class="btn secondary" href="mailto:support@hookahmap.app?subject=HookahMap%20Featured" data-i18n="ownContact">Write to us</a>
     </div>
   </div>
-
-  <div class="section" id="reviews-section" style="display:block">
-    <p style="font-size:0.75rem;font-weight:700;letter-spacing:3px;color:#7a6040;text-transform:uppercase;margin-bottom:10px">App Store Reviews</p>
-    <h2 id="reviews-title">What users say</h2>
-    <div id="reviews-grid" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:860px;margin:0 auto;margin-top:32px"></div>
-  </div>
-
-  <div class="section">
-    <h2 id="stat-total">13,000+ Venues</h2>
-    <p id="stat-desc">Thousands of hookah lounges from Turkey and around the world. Our database is updated daily so you always get the latest.</p>
-    <p style="margin-top:16px"><a href="/cities.html" id="cities-link" style="color:#c9a84c;text-decoration:none;font-weight:600">Browse by city →</a></p>
-  </div>
-
-  <div class="section" id="top-cities-section">
-    <h2 id="top-cities-title">Top 10 Cities</h2>
-    <div id="top-cities-grid" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:720px;margin:0 auto;margin-top:24px"></div>
-    <p style="margin-top:20px"><a href="/cities.html" id="cities-link2" style="color:#c9a84c;text-decoration:none;font-weight:600">Browse all cities →</a></p>
-  </div>
-
-  <footer>
-    <p>© 2026 HookahMap
-      <span class="sep">·</span>
-      <a href="/cities.html" id="footer-cities">Cities</a>
-      <span class="sep">·</span>
-      <a href="/blog/" id="footer-blog">Blog</a>
-      <span class="sep">·</span>
-      <a href="/privacy.html" id="footer-privacy">Privacy Policy</a>
-      <span class="sep">·</span>
-      <a href="/terms.html" id="footer-terms">Terms</a>
-      <span class="sep">·</span>
-      <a href="/delete-account.html" id="footer-delete">Delete Account</a>
-      <span class="sep">·</span>
-      <a href="mailto:hello@tulpara.com" id="footer-contact">Contact</a>
-    </p>
-    <p style="margin-top:12px;font-size:0.75rem;color:#C4A882">
-      A product by <a href="https://tulpara.com" target="_blank" style="color:#8B5E3C;font-weight:600;text-decoration:none">Tulpara</a>
-    </p>
-  </footer>
-
-  <script>
-    const i18n = {
-      en: {
-        tagline: 'Discover the best hookah lounges and shisha bars near you — anywhere in the world.',
-        badgeAlt: 'Download on the App Store',
-        playAlt: 'Get it on Google Play',
-        f1Title: 'Explore', f1Desc: 'Find the nearest lounges based on your location',
-        f2Title: 'Rate',    f2Desc: 'Leave reviews, give ratings, fill out surveys',
-        f3Title: 'Favorites', f3Desc: 'Save the places you love for later',
-        statDesc: 'Thousands of hookah lounges from Turkey and around the world. Our database is updated daily so you always get the latest.',
-        citiesLink: 'Browse by city →',
-        footerCities: 'Cities',
-        footerBlog: 'Blog',
-        footerPrivacy: 'Privacy Policy',
-        footerContact: 'Contact',
-        statSuffix: n => n.toLocaleString('en-US') + '+ Venues',
-      },
-      tr: {
-        tagline: 'Yakınındaki en iyi nargile mekanlarını keşfet — dünyanın her yerinde.',
-        badgeAlt: "App Store'dan İndir",
-        playAlt: "Google Play'den İndir",
-        f1Title: 'Keşfet',   f1Desc: 'Konumuna göre en yakın mekanları bul',
-        f2Title: 'Değerlendir', f2Desc: 'Yorum yap, puan ver, anket doldur',
-        f3Title: 'Favori',   f3Desc: 'Beğendiğin mekanları kaydet',
-        statDesc: "Türkiye ve dünyadan binlerce nargile mekanı. Sürekli güncellenen veritabanı ile her zaman en güncel bilgiye ulaş.",
-        citiesLink: 'Şehirlere göre listele →',
-        footerCities: 'Şehirler',
-        footerBlog: 'Blog',
-        footerPrivacy: 'Gizlilik Politikası',
-        footerContact: 'İletişim',
-        statSuffix: n => n.toLocaleString('tr-TR') + '+ Mekan',
-      },
-      es: {
-        tagline: 'Descubre los mejores locales de hookah y shisha cerca de ti — en cualquier parte del mundo.',
-        badgeAlt: 'Descargar en el App Store',
-        playAlt: 'Disponible en Google Play',
-        f1Title: 'Explorar',  f1Desc: 'Encuentra los locales más cercanos según tu ubicación',
-        f2Title: 'Valorar',   f2Desc: 'Deja reseñas, puntúa y completa encuestas',
-        f3Title: 'Favoritos', f3Desc: 'Guarda los lugares que más te gustan',
-        statDesc: 'Miles de locales de hookah de Turquía y de todo el mundo. Nuestra base de datos se actualiza a diario.',
-        citiesLink: 'Explorar por ciudad →',
-        footerCities: 'Ciudades',
-        footerBlog: 'Blog',
-        footerPrivacy: 'Política de privacidad',
-        footerContact: 'Contacto',
-        statSuffix: n => n.toLocaleString('es-ES') + '+ Locales',
-      },
-      ar: {
-        tagline: 'اكتشف أفضل صالات الشيشة بالقرب منك — في أي مكان في العالم.',
-        badgeAlt: 'حمّل من App Store',
-        playAlt: 'متاح على Google Play',
-        f1Title: 'اكتشف',    f1Desc: 'ابحث عن أقرب الصالات بناءً على موقعك',
-        f2Title: 'قيّم',     f2Desc: 'اترك تعليقاتك وتقييماتك',
-        f3Title: 'المفضلة',  f3Desc: 'احفظ أماكنك المفضلة للرجوع إليها لاحقاً',
-        statDesc: 'آلاف صالات الشيشة من تركيا وحول العالم. قاعدة بيانات محدّثة يومياً.',
-        citiesLink: 'حسب المدينة →',
-        footerCities: 'المدن',
-        footerBlog: 'Blog',
-        footerPrivacy: 'سياسة الخصوصية',
-        footerContact: 'اتصل بنا',
-        statSuffix: n => n.toLocaleString('ar-SA') + '+ مكان',
-      }
-    };
-
-    let currentTotal = null;
-    let currentLang = 'en';
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      const t = i18n[lang];
-      document.getElementById('tagline').textContent = t.tagline;
-      document.getElementById('store-badge').alt = t.badgeAlt;
-      document.getElementById('play-badge').alt = t.playAlt;
-      document.getElementById('f1-title').textContent = t.f1Title;
-      document.getElementById('f1-desc').textContent = t.f1Desc;
-      document.getElementById('f2-title').textContent = t.f2Title;
-      document.getElementById('f2-desc').textContent = t.f2Desc;
-      document.getElementById('f3-title').textContent = t.f3Title;
-      document.getElementById('f3-desc').textContent = t.f3Desc;
-      document.getElementById('stat-desc').textContent = t.statDesc;
-      document.getElementById('cities-link').textContent = t.citiesLink;
-      document.getElementById('footer-cities').textContent = t.footerCities;
-      document.getElementById('footer-blog').textContent = t.footerBlog;
-      document.getElementById('footer-privacy').textContent = t.footerPrivacy;
-      document.getElementById('footer-contact').textContent = t.footerContact;
-      if (currentTotal) document.getElementById('stat-total').textContent = t.statSuffix(currentTotal);
-      const heroLabels = { en: 'venues worldwide', tr: 'mekan dünya geneli', es: 'locales mundiales', ar: 'مكان حول العالم' };
-      const lbl = document.getElementById('hero-counter-label');
-      if (lbl) lbl.textContent = heroLabels[lang] || heroLabels.en;
-      updateReviewsTitle();
-    }
-
-    fetch('/stats.json').then(r => r.json()).then(d => {
-      currentTotal = d.total;
-      document.getElementById('stat-total').textContent = i18n[currentLang].statSuffix(d.total);
-
-      // Animated counter
-      const counterEl = document.getElementById('hero-counter');
-      const labelEl = document.getElementById('hero-counter-label');
-      const target = d.total;
-      const duration = 2000;
-      const start = performance.now();
-      const startVal = Math.max(0, target - Math.round(target * 0.08));
-      function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-      function tick(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const current = Math.round(startVal + (target - startVal) * easeOut(progress));
-        counterEl.textContent = current.toLocaleString('en-US');
-        if (progress < 1) requestAnimationFrame(tick);
-        else counterEl.textContent = target.toLocaleString('en-US') + '+';
-      }
-      requestAnimationFrame(tick);
-      // Update label per language
-      const labels = { en: 'venues worldwide', tr: 'mekan dünya geneli', es: 'locales en todo el mundo', ar: 'مكان حول العالم' };
-      if (labelEl) labelEl.id = 'hero-counter-label';
-      // Top 10 cities
-      const top10 = (d.cities || []).slice(0, 10);
-      const grid = document.getElementById('top-cities-grid');
-      if (grid && top10.length) {
-        grid.innerHTML = top10.map((c, i) => `
-          <div class="city-chip">
-            <span style="color:#c9a84c;font-weight:700;min-width:20px">${i+1}</span>
-            <span class="city-name">${c.city}</span>
-            <span class="city-count">${c.count.toLocaleString()} venues</span>
-          </div>`).join('');
-      }
-    }).catch(() => {});
-
-    // Reviews
-    fetch('/reviews.json').then(r => r.json()).then(d => {
-      if (!d.reviews || d.reviews.length === 0) return;
-      const grid = document.getElementById('reviews-grid');
-      // Max 6 yorum göster
-      grid.innerHTML = d.reviews.slice(0, 6).map(r => {
-        const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
-        const body = (r.body || '');
-        const bodyShort = body.length > 160 ? body.slice(0, 157) + '…' : body;
-        const date = r.updated ? new Date(r.updated).toLocaleDateString('en-US', {month:'short', year:'numeric'}) : '';
-        const initials = (r.author || '?').slice(0,1).toUpperCase();
-        return `<div class="review-card">
-          <div class="review-stars">${stars}</div>
-          <div class="review-title">${esc(r.title)}</div>
-          <div class="review-body">${esc(bodyShort)}</div>
-          <div class="review-meta">
-            <span class="review-avatar">${initials}</span>
-            <span class="review-author">${esc(r.author)}</span>
-            ${date ? `<span class="review-date">· ${date}</span>` : ''}
-          </div>
-        </div>`;
-      }).join('');
-
-      // Başlığı dile göre güncelle
-      updateReviewsTitle();
-    }).catch(() => {});
-
-    function updateReviewsTitle() {
-      const el = document.getElementById('reviews-title');
-      if (!el) return;
-      const titles = { en: 'What users say', tr: 'Kullanıcılar ne diyor', es: 'Lo que dicen los usuarios', ar: 'ماذا يقول المستخدمون' };
-      el.textContent = titles[currentLang] || titles.en;
-    }
-
-    function esc(s) {
-      return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    }
-  </script>
-
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><div><a class="brand" href="/"><img src="/assets/mark-gold.png" alt="" width="24" height="24">HookahMap</a><p class="age" data-i18n="age">For adults 18+. Hookah and tobacco products are harmful to health.</p><p class="age">© 2026 HookahMap · Tulpara</p></div><nav><a href="/cities.html" data-i18n="navCities">Cities</a><a href="/terms.html" data-i18n="footTerms">Terms</a><a href="/privacy.html" data-i18n="footPrivacy">Privacy</a><a href="/delete-account.html" data-i18n="footDelete">Delete account</a><a href="mailto:support@hookahmap.app" data-i18n="footContact">Contact</a></nav></div></footer>
+<script src="/assets/home.js" defer></script>
 </body>
 </html>

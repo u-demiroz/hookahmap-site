@@ -1,314 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — HookahMap</title>
-  <meta name="description" content="HookahMap Privacy Policy — how we collect, use, and protect your data.">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #F5EFE6;
-      color: #2C1A0E;
-      min-height: 100vh;
-    }
-    header {
-      background: #EDE8DF;
-      border-bottom: 1px solid rgba(139,94,60,0.12);
-      padding: 18px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .logo-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #8B5E3C;
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-    .logo-link img { width: 32px; height: 32px; border-radius: 8px; }
-    .header-right { display: flex; align-items: center; gap: 16px; }
-    .back-link { font-size: 0.85rem; color: #9B7B5B; text-decoration: none; }
-    .back-link:hover { color: #8B5E3C; }
-    .lang-bar { display: flex; gap: 6px; }
-    .lang-btn {
-      background: rgba(245,239,230,0.85);
-      border: 1px solid rgba(139,94,60,0.2);
-      border-radius: 8px;
-      color: #9B7B5B;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .lang-btn:hover, .lang-btn.active {
-      background: rgba(139,94,60,0.1);
-      border-color: rgba(139,94,60,0.5);
-      color: #8B5E3C;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 60px 24px 80px;
-    }
-    h1 { font-size: 2.2rem; font-weight: 700; color: #8B5E3C; margin-bottom: 8px; letter-spacing: -0.5px; }
-    .updated { font-size: 0.85rem; color: #B8956A; margin-bottom: 48px; }
-    h2 { font-size: 1.15rem; font-weight: 700; color: #5C3A1E; margin: 36px 0 12px; }
-    p { color: #6B4A2A; line-height: 1.8; font-size: 0.97rem; margin-bottom: 14px; }
-    ul { list-style: none; padding: 0; margin-bottom: 14px; }
-    ul li { color: #6B4A2A; font-size: 0.97rem; line-height: 1.8; padding-left: 18px; position: relative; }
-    ul li::before { content: '·'; position: absolute; left: 0; color: #8B5E3C; font-weight: 700; }
-    a { color: #8B5E3C; }
-    a:hover { text-decoration: underline; }
-    .contact-box {
-      margin-top: 48px;
-      background: rgba(139,94,60,0.07);
-      border: 1px solid rgba(139,94,60,0.15);
-      border-radius: 16px;
-      padding: 24px 28px;
-    }
-    .contact-box p { margin: 0; }
-    footer {
-      background: #E5DDD4;
-      border-top: 1px solid rgba(139,94,60,0.1);
-      padding: 24px 20px;
-      text-align: center;
-      color: #B8956A;
-      font-size: 0.82rem;
-    }
-    footer a { color: #9B7B5B; text-decoration: none; }
-    footer a:hover { color: #8B5E3C; }
-    footer .sep { margin: 0 10px; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FAF7F2"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap"><link rel="stylesheet" href="/assets/site.css"><script src="/hm/config.js" defer></script><script src="/assets/site.js" defer></script>
+<title>Privacy Policy — HookahMap</title>
+<meta name="description" content="How HookahMap handles personal data.">
+<link rel="canonical" href="https://www.hookahmap.app/privacy.html">
 </head>
-<body>
-
-  <header>
-    <a href="/" class="logo-link">
-      <img src="/logo.jpg" alt="HookahMap">
-      HookahMap
-    </a>
-    <div class="header-right">
-      <div class="lang-bar">
-        <button class="lang-btn active" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" onclick="setLang('tr')">TR</button>
-        <button class="lang-btn" onclick="setLang('es')">ES</button>
-        <button class="lang-btn" onclick="setLang('ru')">RU</button>
-      </div>
-      <a href="/" class="back-link" id="back-link">← Back</a>
-    </div>
-  </header>
-
-  <main>
-    <h1 id="pp-title">Privacy Policy</h1>
-    <p class="updated" id="pp-updated">Last updated: March 2026</p>
-
-    <p id="pp-intro"></p>
-
-    <h2 id="h-1"></h2>
-    <p id="p-1a"></p>
-    <ul id="ul-1"></ul>
-
-    <h2 id="h-2"></h2>
-    <ul id="ul-2"></ul>
-
-    <h2 id="h-3"></h2>
-    <p id="p-3"></p>
-
-    <h2 id="h-4"></h2>
-    <p id="p-4"></p>
-    <ul id="ul-4"></ul>
-
-    <h2 id="h-5"></h2>
-    <p id="p-5"></p>
-
-    <h2 id="h-6"></h2>
-    <p id="p-6"></p>
-
-    <h2 id="h-7"></h2>
-    <p id="p-7"></p>
-
-    <h2 id="h-8"></h2>
-    <p id="p-8"></p>
-
-    <div class="contact-box">
-      <h2 style="margin-top:0" id="h-contact"></h2>
-      <p id="p-contact"></p>
-    </div>
-  </main>
-
-  <footer>
-    <p>© 2026 HookahMap
-      <span class="sep">·</span>
-      <a href="/" id="footer-home">Home</a>
-      <span class="sep">·</span>
-      <a href="/privacy.html" id="footer-privacy">Privacy Policy</a>
-      <span class="sep">·</span>
-      <a href="mailto:hello@tulpara.com" id="footer-contact">Contact</a>
-    </p>
-    <p style="margin-top:10px;font-size:0.75rem;color:#C4A882">
-      A product by <a href="https://tulpara.com" target="_blank" style="color:#8B5E3C;font-weight:600;text-decoration:none">Tulpara</a>
-    </p>
-  </footer>
-
-  <script>
-    const i18n = {
-      en: {
-        title: 'Privacy Policy',
-        updated: 'Last updated: March 2026',
-        back: '← Back',
-        intro: 'HookahMap ("we", "our", or "us") is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your data.',
-        h1: '1. Information We Collect',
-        p1a: 'We may collect the following types of information:',
-        ul1: ['<strong>Location data</strong> — used only to show nearby hookah lounges. Never stored on our servers.', '<strong>Account information</strong> — email address if you create an account (optional).', '<strong>Usage data</strong> — anonymized analytics to improve app performance (e.g., crash reports).', '<strong>User content</strong> — reviews, ratings, and venue suggestions you voluntarily submit.'],
-        h2: '2. How We Use Your Information',
-        ul2: ['To display relevant hookah venues near your location.', 'To save your favorites and preferences across sessions.', 'To improve app features and fix bugs.', 'To respond to your support requests.'],
-        h3: '3. Data Sharing',
-        p3: 'We do not sell, rent, or trade your personal data. We may share anonymized, aggregated data with third-party analytics providers. Location data is processed on-device and is never transmitted to our servers.',
-        h4: '4. Third-Party Services',
-        p4: 'HookahMap uses the following third-party services which have their own privacy policies:',
-        ul4: ['Google AdMob — for in-app advertising', 'Apple App Store / Google Play — for app distribution', 'Supabase — for backend data storage (venue database)'],
-        h5: '5. Data Retention',
-        p5: 'We retain your data for as long as your account is active or as needed to provide services. You may request deletion of your account and associated data at any time by contacting us.',
-        h6: '6. Children\'s Privacy',
-        p6: 'HookahMap is not intended for users under the age of 18. We do not knowingly collect personal data from minors.',
-        h7: '7. Your Rights',
-        p7: 'Depending on your location, you may have rights to access, correct, or delete your personal data. To exercise these rights, please contact us.',
-        h8: '8. Changes to This Policy',
-        p8: 'We may update this policy from time to time. Changes will be reflected by the "Last updated" date above. Continued use of the app constitutes acceptance of the updated policy.',
-        hContact: 'Contact Us',
-        pContact: 'Questions or requests regarding your privacy? Reach us at <a href="mailto:hello@tulpara.com">hello@tulpara.com</a>',
-        footerHome: 'Home', footerPrivacy: 'Privacy Policy', footerContact: 'Contact',
-      },
-      tr: {
-        title: 'Gizlilik Politikası',
-        updated: 'Son güncelleme: Mart 2026',
-        back: '← Geri',
-        intro: 'HookahMap olarak gizliliğinizi korumaya önem veriyoruz. Bu politika, hangi bilgileri topladığımızı, bunları nasıl kullandığımızı ve verilerinizle ilgili haklarınızı açıklar.',
-        h1: '1. Topladığımız Bilgiler',
-        p1a: 'Aşağıdaki türde bilgileri toplayabiliriz:',
-        ul1: ['<strong>Konum verisi</strong> — yalnızca yakın nargile mekanlarını göstermek için kullanılır. Sunucularımızda saklanmaz.', '<strong>Hesap bilgisi</strong> — hesap oluşturursanız e-posta adresiniz (isteğe bağlı).', '<strong>Kullanım verisi</strong> — uygulama performansını geliştirmek için anonimleştirilmiş analitik veriler.', '<strong>Kullanıcı içeriği</strong> — gönüllü olarak eklediğiniz yorumlar, puanlar ve mekan önerileri.'],
-        h2: '2. Bilgileri Nasıl Kullanıyoruz',
-        ul2: ['Konumunuza göre yakın nargile mekanlarını göstermek için.', 'Favorilerinizi ve tercihlerinizi kaydetmek için.', 'Uygulama özelliklerini geliştirmek ve hataları düzeltmek için.', 'Destek taleplerinize yanıt vermek için.'],
-        h3: '3. Veri Paylaşımı',
-        p3: 'Kişisel verilerinizi satmıyor, kiralamıyor veya takas etmiyoruz. Üçüncü taraf analitik sağlayıcılarıyla yalnızca anonimleştirilmiş, toplu veriler paylaşılabilir. Konum verisi cihazınızda işlenir ve sunucularımıza iletilmez.',
-        h4: '4. Üçüncü Taraf Hizmetler',
-        p4: 'HookahMap, kendi gizlilik politikaları olan aşağıdaki üçüncü taraf hizmetleri kullanır:',
-        ul4: ['Google AdMob — uygulama içi reklamlar için', 'Apple App Store / Google Play — uygulama dağıtımı için', 'Supabase — arka uç veri depolama için (mekan veritabanı)'],
-        h5: '5. Veri Saklama',
-        p5: 'Verilerinizi hesabınız aktif olduğu sürece veya hizmetleri sağlamak için gerektiği kadar saklarız. Hesabınızın ve ilgili verilerinizin silinmesini istediğiniz zaman bizimle iletişime geçebilirsiniz.',
-        h6: '6. Çocukların Gizliliği',
-        p6: 'HookahMap, 18 yaşın altındaki kullanıcılara yönelik değildir. Reşit olmayan kişilerden bilerek kişisel veri toplamıyoruz.',
-        h7: '7. Haklarınız',
-        p7: 'Bulunduğunuz konuma bağlı olarak kişisel verilerinize erişme, düzeltme veya silme hakkına sahip olabilirsiniz. Bu hakları kullanmak için bizimle iletişime geçin.',
-        h8: '8. Politika Değişiklikleri',
-        p8: 'Bu politikayı zaman zaman güncelleyebiliriz. Değişiklikler yukarıdaki "Son güncelleme" tarihi ile yansıtılır. Uygulamayı kullanmaya devam etmeniz güncel politikayı kabul ettiğiniz anlamına gelir.',
-        hContact: 'İletişim',
-        pContact: 'Gizliliğinizle ilgili sorularınız veya talepleriniz için: <a href="mailto:hello@tulpara.com">hello@tulpara.com</a>',
-        footerHome: 'Ana Sayfa', footerPrivacy: 'Gizlilik Politikası', footerContact: 'İletişim',
-      },
-      es: {
-        title: 'Política de Privacidad',
-        updated: 'Última actualización: Marzo 2026',
-        back: '← Volver',
-        intro: 'En HookahMap nos comprometemos a proteger tu privacidad. Esta política explica qué información recopilamos, cómo la usamos y tus derechos sobre tus datos.',
-        h1: '1. Información que Recopilamos',
-        p1a: 'Podemos recopilar los siguientes tipos de información:',
-        ul1: ['<strong>Datos de ubicación</strong> — usados únicamente para mostrar locales de hookah cercanos. Nunca se almacenan en nuestros servidores.', '<strong>Información de cuenta</strong> — dirección de correo si creas una cuenta (opcional).', '<strong>Datos de uso</strong> — análisis anónimos para mejorar el rendimiento de la app.', '<strong>Contenido del usuario</strong> — reseñas, valoraciones y sugerencias de locales que envíes voluntariamente.'],
-        h2: '2. Cómo Usamos tu Información',
-        ul2: ['Para mostrar locales de hookah relevantes cerca de tu ubicación.', 'Para guardar tus favoritos y preferencias entre sesiones.', 'Para mejorar funciones de la app y corregir errores.', 'Para responder a tus solicitudes de soporte.'],
-        h3: '3. Compartir Datos',
-        p3: 'No vendemos, alquilamos ni intercambiamos tus datos personales. Podemos compartir datos anonimizados y agregados con proveedores de análisis externos. Los datos de ubicación se procesan en el dispositivo y nunca se transmiten a nuestros servidores.',
-        h4: '4. Servicios de Terceros',
-        p4: 'HookahMap utiliza los siguientes servicios de terceros que tienen sus propias políticas de privacidad:',
-        ul4: ['Google AdMob — para publicidad dentro de la app', 'Apple App Store / Google Play — para distribución de la app', 'Supabase — para almacenamiento de datos (base de datos de locales)'],
-        h5: '5. Retención de Datos',
-        p5: 'Conservamos tus datos mientras tu cuenta esté activa o según sea necesario para prestar los servicios. Puedes solicitar la eliminación de tu cuenta y datos asociados en cualquier momento contactándonos.',
-        h6: '6. Privacidad de Menores',
-        p6: 'HookahMap no está destinado a usuarios menores de 18 años. No recopilamos conscientemente datos personales de menores.',
-        h7: '7. Tus Derechos',
-        p7: 'Según tu ubicación, puedes tener derechos para acceder, corregir o eliminar tus datos personales. Para ejercer estos derechos, contáctanos.',
-        h8: '8. Cambios en esta Política',
-        p8: 'Podemos actualizar esta política periódicamente. Los cambios se reflejarán en la fecha de "Última actualización" indicada arriba. El uso continuado de la app implica la aceptación de la política actualizada.',
-        hContact: 'Contacto',
-        pContact: 'Preguntas o solicitudes sobre tu privacidad: <a href="mailto:hello@tulpara.com">hello@tulpara.com</a>',
-        footerHome: 'Inicio', footerPrivacy: 'Política de Privacidad', footerContact: 'Contacto',
-      },
-      ru: {
-        title: 'Политика конфиденциальности',
-        updated: 'Последнее обновление: Март 2026',
-        back: '← Назад',
-        intro: 'В HookahMap мы серьёзно относимся к защите вашей конфиденциальности. Эта политика объясняет, какие данные мы собираем, как их используем и какие у вас есть права.',
-        h1: '1. Собираемые данные',
-        p1a: 'Мы можем собирать следующие типы информации:',
-        ul1: ['<strong>Данные о местоположении</strong> — используются только для отображения ближайших кальянных. На наших серверах не хранятся.', '<strong>Данные аккаунта</strong> — адрес электронной почты при создании аккаунта (необязательно).', '<strong>Данные об использовании</strong> — анонимная аналитика для улучшения работы приложения.', '<strong>Контент пользователя</strong> — отзывы, оценки и предложения заведений, которые вы добавляете добровольно.'],
-        h2: '2. Использование информации',
-        ul2: ['Для отображения ближайших кальянных по вашему местоположению.', 'Для сохранения избранного и настроек между сессиями.', 'Для улучшения функций приложения и исправления ошибок.', 'Для ответа на ваши запросы в службу поддержки.'],
-        h3: '3. Передача данных',
-        p3: 'Мы не продаём, не сдаём в аренду и не обмениваем ваши личные данные. Анонимизированные сводные данные могут передаваться сторонним аналитическим провайдерам. Данные о местоположении обрабатываются на устройстве и никогда не передаются на наши серверы.',
-        h4: '4. Сторонние сервисы',
-        p4: 'HookahMap использует следующие сторонние сервисы, имеющие собственные политики конфиденциальности:',
-        ul4: ['Google AdMob — реклама внутри приложения', 'Apple App Store / Google Play — распространение приложения', 'Supabase — хранение данных (база заведений)'],
-        h5: '5. Хранение данных',
-        p5: 'Мы храним ваши данные, пока ваш аккаунт активен или пока это необходимо для предоставления услуг. Вы можете запросить удаление аккаунта и связанных данных в любое время, связавшись с нами.',
-        h6: '6. Конфиденциальность детей',
-        p6: 'HookahMap не предназначен для пользователей младше 18 лет. Мы сознательно не собираем персональные данные несовершеннолетних.',
-        h7: '7. Ваши права',
-        p7: 'В зависимости от вашего местоположения вы можете иметь право на доступ, исправление или удаление своих персональных данных. Для реализации этих прав свяжитесь с нами.',
-        h8: '8. Изменения политики',
-        p8: 'Мы можем периодически обновлять эту политику. Изменения отражаются в дате «Последнее обновление» выше. Продолжение использования приложения означает принятие обновлённой политики.',
-        hContact: 'Контакты',
-        pContact: 'Вопросы или запросы по конфиденциальности: <a href="mailto:hello@tulpara.com">hello@tulpara.com</a>',
-        footerHome: 'Главная', footerPrivacy: 'Политика конфиденциальности', footerContact: 'Контакты',
-      }
-    };
-
-    function setLang(lang) {
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
-      document.documentElement.lang = lang;
-      const t = i18n[lang];
-      document.getElementById('pp-title').textContent = t.title;
-      document.getElementById('pp-updated').textContent = t.updated;
-      document.getElementById('back-link').innerHTML = t.back;
-      document.getElementById('pp-intro').textContent = t.intro;
-      document.getElementById('h-1').textContent = t.h1;
-      document.getElementById('p-1a').textContent = t.p1a;
-      document.getElementById('ul-1').innerHTML = t.ul1.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('h-2').textContent = t.h2;
-      document.getElementById('ul-2').innerHTML = t.ul2.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('h-3').textContent = t.h3;
-      document.getElementById('p-3').textContent = t.p3;
-      document.getElementById('h-4').textContent = t.h4;
-      document.getElementById('p-4').textContent = t.p4;
-      document.getElementById('ul-4').innerHTML = t.ul4.map(x => `<li>${x}</li>`).join('');
-      document.getElementById('h-5').textContent = t.h5;
-      document.getElementById('p-5').textContent = t.p5;
-      document.getElementById('h-6').textContent = t.h6;
-      document.getElementById('p-6').textContent = t.p6;
-      document.getElementById('h-7').textContent = t.h7;
-      document.getElementById('p-7').textContent = t.p7;
-      document.getElementById('h-8').textContent = t.h8;
-      document.getElementById('p-8').textContent = t.p8;
-      document.getElementById('h-contact').textContent = t.hContact;
-      document.getElementById('p-contact').innerHTML = t.pContact;
-      document.getElementById('footer-home').textContent = t.footerHome;
-      document.getElementById('footer-privacy').textContent = t.footerPrivacy;
-      document.getElementById('footer-contact').textContent = t.footerContact;
-    }
-
-    // Detect browser language
-    const browserLang = navigator.language.slice(0, 2);
-    const supported = ['en', 'tr', 'es', 'ru'];
-    setLang(supported.includes(browserLang) ? browserLang : 'en');
-  </script>
-
+<body class="day">
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/mark-ember.png" alt="" width="30" height="30">HookahMap</a><nav class="nav"><a class="hide-sm" href="/cities.html" data-i18n="navCities">Cities</a><a class="hide-sm" href="/#owners" data-i18n="navOwners">For venues</a><div class="langs" role="group" aria-label="Language"><button data-lang="tr">TR</button><button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="ar">AR</button></div></nav></div></header>
+<main><section class="doc"><div class="narrow">
+<article data-l="tr" lang="tr"><h1>Gizlilik Politikası</h1>
+<p class="meta">Son güncelleme: 3 Aralık 2026 · Veri sorumlusu: Uğur Demiröz (HookahMap) · <a href="mailto:support@hookahmap.app">support@hookahmap.app</a></p>
+<p>HookahMap'i hesap açmadan da kullanabilirsiniz. Hesap açarsanız yalnızca uygulamanın çalışması için gereken verileri işleriz. Verilerinizi satmayız, reklam için kişisel profil çıkarmayız.</p>
+<h2>1. Hangi verileri işliyoruz</h2>
+<table>
+<tr><th>Veri</th><th>Ne için</th></tr>
+<tr><td>Hesap: e-posta adresi; Apple veya Google ile girişte o hizmetin verdiği kimlik</td><td>Giriş yapmanız ve hesabınızı korumak</td></tr>
+<tr><td>Profil: isteğe bağlı görünen ad, dil tercihi</td><td>Uygulamayı size göre göstermek</td></tr>
+<tr><td>Kaydettiğiniz mekânlar, seyahatleriniz, check-in'leriniz (mekân, zaman, puan, ortam etiketleri, size özel not)</td><td>Listelerinizi ve pasaportunuzu göstermek; mekân bilgisinin doğruluğu (yalnızca toplu sayılar herkese açıktır)</td></tr>
+<tr><td>Konum (yalnızca izin verirseniz)</td><td>Yakındaki mekânları göstermek ve check-in sırasında mekânda olduğunuzu doğrulamak. Check-in'de koordinatınız yalnızca mesafe hesabı için kullanılır, saklanmaz. Arka planda konum izlenmez.</td></tr>
+<tr><td>Gönderdiğiniz fotoğraflar, mekân önerileri, sorun bildirimleri</td><td>Mekân sayfalarını zenginleştirmek ve hataları düzeltmek</td></tr>
+<tr><td>Mekân sahiplenme başvurusu: iletişim e-postası, telefon, kanıt</td><td>Sahipliği doğrulamak</td></tr>
+<tr><td>Grup oylaması: isteğe bağlı ad ve rastgele bir cihaz anahtarı</td><td>Oyu saymak ve değiştirebilmenizi sağlamak</td></tr>
+<tr><td>Kullanım istatistikleri ve çökme raporları (yalnızca izin verirseniz)</td><td>Uygulamayı iyileştirmek. Reklam kimlikleri toplanmaz.</td></tr>
+<tr><td>Bildirim anahtarı (yalnızca bildirimleri açarsanız)</td><td>Seyahat hatırlatması gibi bildirimleri göndermek</td></tr>
+</table>
+<h2>2. Hizmet sağlayıcılar</h2>
+<ul>
+<li><strong>Supabase</strong>: veritabanı ve dosya depolama (sunucular ABD'de)</li>
+<li><strong>AppMetrica</strong>: kullanım istatistikleri ve çökme raporları; yalnızca izninizle</li>
+<li><strong>Apple</strong> ve <strong>Google</strong>: giriş; <strong>Expo</strong>: bildirim iletimi</li>
+<li><strong>Geoapify</strong>: harita görselleri (harita gösterilirken IP adresiniz bu hizmete ulaşır)</li>
+<li><strong>Vercel</strong>: web sitesinin barındırılması</li>
+</ul>
+<p>Bu sağlayıcılar verileri yalnızca bizim adımıza ve sözleşmeleriyle sınırlı olarak işler. Bazı sunucular Türkiye ve AB dışındadır; aktarım bu sağlayıcıların standart sözleşme hükümlerine dayanır.</p>
+<h2>3. Saklama süresi</h2>
+<p>Verileriniz hesabınız açık olduğu sürece saklanır. Hesabınızı sildiğinizde kişisel verileriniz, check-in'leriniz, kayıtlarınız ve fotoğraflarınız silinir. Yasal yükümlülükler için tutulması gereken kayıtlar (örneğin ödeme kayıtları) yasal süre boyunca saklanır.</p>
+<h2>4. Haklarınız (KVKK ve GDPR)</h2>
+<p>Verilerinize erişme, düzeltme, silme, işlemeye itiraz etme ve verilerinizin bir kopyasını isteme hakkınız vardır. Hesabınızı uygulamada <strong>Pasaport → Hesabı sil</strong> bölümünden kendiniz silebilirsiniz. Diğer talepler için <a href="mailto:support@hookahmap.app">support@hookahmap.app</a> adresine yazın; 30 gün içinde yanıtlarız. Ayrıca bulunduğunuz ülkenin veri koruma kurumuna şikâyette bulunabilirsiniz.</p>
+<h2>5. Çocuklar</h2>
+<p>HookahMap 18 yaş altındaki kişilere yönelik değildir ve bilerek onların verisini toplamaz.</p>
+<h2>6. Değişiklikler</h2>
+<p>Bu politikayı güncelleyebiliriz. Önemli değişiklikleri uygulamada duyururuz.</p>
+</article><article data-l="en" lang="en"><h1>Privacy Policy</h1>
+<p class="meta">Last updated: 3 December 2026 · Controller: Uğur Demiröz (HookahMap) · <a href="mailto:support@hookahmap.app">support@hookahmap.app</a></p>
+<p>You can use HookahMap without an account. If you create one, we process only what the app needs to work. We do not sell your data or build advertising profiles.</p>
+<h2>1. What we process</h2>
+<table>
+<tr><th>Data</th><th>Why</th></tr>
+<tr><td>Account: e-mail address; the identifier Apple or Google provides when you sign in with them</td><td>To sign you in and protect your account</td></tr>
+<tr><td>Profile: optional display name, language</td><td>To show the app your way</td></tr>
+<tr><td>Saved venues, trips, check-ins (venue, time, rating, ambience tags, a private note)</td><td>To show your lists and passport; to keep venue information accurate (only aggregate counts are public)</td></tr>
+<tr><td>Location (only if you allow it)</td><td>To show nearby venues and to confirm you are at the venue when you check in. Your coordinates are used only to compute the distance and are not stored. No background tracking.</td></tr>
+<tr><td>Photos, venue suggestions and problem reports you send</td><td>To improve venue pages and fix mistakes</td></tr>
+<tr><td>Venue claims: contact e-mail, phone, proof</td><td>To verify ownership</td></tr>
+<tr><td>Group votes: optional name and a random device key</td><td>To count your vote and let you change it</td></tr>
+<tr><td>Usage statistics and crash reports (only with your consent)</td><td>To improve the app. No advertising identifiers are collected.</td></tr>
+<tr><td>Push token (only if you turn notifications on)</td><td>To send notifications such as trip reminders</td></tr>
+</table>
+<h2>2. Service providers</h2>
+<ul>
+<li><strong>Supabase</strong>: database and file storage (servers in the USA)</li>
+<li><strong>AppMetrica</strong>: usage statistics and crash reports, only with your consent</li>
+<li><strong>Apple</strong> and <strong>Google</strong>: sign-in; <strong>Expo</strong>: push delivery</li>
+<li><strong>Geoapify</strong>: map images (your IP address reaches this service while a map is shown)</li>
+<li><strong>Vercel</strong>: website hosting</li>
+</ul>
+<p>These providers process data only on our behalf and within their contracts. Some servers are outside Türkiye and the EU; transfers rely on the providers' standard contractual clauses.</p>
+<h2>3. Retention</h2>
+<p>We keep your data while your account exists. When you delete your account, your personal data, check-ins, saved items and photos are deleted. Records we must keep by law (such as payment records) are kept for the legal period.</p>
+<h2>4. Your rights (GDPR and KVKK)</h2>
+<p>You can access, correct and delete your data, object to processing and ask for a copy. You can delete your account yourself in the app under <strong>Passport → Delete account</strong>. For anything else write to <a href="mailto:support@hookahmap.app">support@hookahmap.app</a>; we answer within 30 days. You may also complain to your local data-protection authority.</p>
+<h2>5. Children</h2>
+<p>HookahMap is not meant for anyone under 18 and does not knowingly collect their data.</p>
+<h2>6. Changes</h2>
+<p>We may update this policy and will announce important changes in the app.</p>
+</article><article data-l="ru" lang="ru"><h1>Политика конфиденциальности</h1>
+<p class="meta">Последнее обновление: 3 декабря 2026 · Оператор: Uğur Demiröz (HookahMap) · <a href="mailto:support@hookahmap.app">support@hookahmap.app</a></p>
+<p>Пользоваться HookahMap можно без аккаунта. Если вы его создаёте, мы обрабатываем только то, что нужно для работы приложения. Мы не продаём ваши данные и не строим рекламные профили.</p>
+<h2>1. Какие данные мы обрабатываем</h2>
+<table>
+<tr><th>Данные</th><th>Зачем</th></tr>
+<tr><td>Аккаунт: адрес e-mail; идентификатор, который передаёт Apple или Google при входе через них</td><td>Вход и защита аккаунта</td></tr>
+<tr><td>Профиль: необязательное имя, язык</td><td>Отображение приложения под вас</td></tr>
+<tr><td>Сохранённые места, поездки, отметки (заведение, время, оценка, теги атмосферы, личная заметка)</td><td>Ваши списки и паспорт; точность сведений о заведениях (публичны только общие числа)</td></tr>
+<tr><td>Геолокация (только с вашего разрешения)</td><td>Показ ближайших мест и подтверждение, что вы в заведении при отметке. Координаты используются только для расчёта расстояния и не сохраняются. Фонового отслеживания нет.</td></tr>
+<tr><td>Отправленные вами фото, предложения мест и сообщения о проблемах</td><td>Улучшение страниц заведений и исправление ошибок</td></tr>
+<tr><td>Заявки владельцев: контактный e-mail, телефон, подтверждение</td><td>Проверка владения</td></tr>
+<tr><td>Голосования: необязательное имя и случайный ключ устройства</td><td>Подсчёт голоса и возможность его изменить</td></tr>
+<tr><td>Статистика использования и отчёты о сбоях (только с согласия)</td><td>Улучшение приложения. Рекламные идентификаторы не собираются.</td></tr>
+<tr><td>Токен уведомлений (только если вы их включили)</td><td>Отправка уведомлений, например напоминаний о поездке</td></tr>
+</table>
+<h2>2. Поставщики услуг</h2>
+<ul>
+<li><strong>Supabase</strong>: база данных и хранение файлов (серверы в США)</li>
+<li><strong>AppMetrica</strong>: статистика и отчёты о сбоях, только с согласия</li>
+<li><strong>Apple</strong> и <strong>Google</strong>: вход; <strong>Expo</strong>: доставка уведомлений</li>
+<li><strong>Geoapify</strong>: изображения карты (при показе карты ваш IP-адрес передаётся этому сервису)</li>
+<li><strong>Vercel</strong>: хостинг сайта</li>
+</ul>
+<p>Эти поставщики обрабатывают данные только по нашему поручению и в рамках договоров. Часть серверов находится за пределами Турции и ЕС; передача основана на стандартных договорных условиях поставщиков.</p>
+<h2>3. Срок хранения</h2>
+<p>Данные хранятся, пока существует аккаунт. При удалении аккаунта удаляются ваши персональные данные, отметки, сохранённые места и фото. Записи, которые закон требует хранить (например, о платежах), хранятся установленный срок.</p>
+<h2>4. Ваши права (GDPR и KVKK)</h2>
+<p>Вы можете получить доступ к данным, исправить и удалить их, возразить против обработки и запросить копию. Удалить аккаунт можно самостоятельно: <strong>Паспорт → Удалить аккаунт</strong>. По остальным вопросам пишите на <a href="mailto:support@hookahmap.app">support@hookahmap.app</a>; мы ответим в течение 30 дней. Вы также можете обратиться в местный орган по защите данных.</p>
+<h2>5. Дети</h2>
+<p>HookahMap не предназначен для лиц младше 18 лет и сознательно не собирает их данные.</p>
+<h2>6. Изменения</h2>
+<p>Мы можем обновлять эту политику и сообщим о важных изменениях в приложении.</p>
+</article><article data-l="ar" lang="ar" dir="rtl"><h1>سياسة الخصوصية</h1>
+<p class="meta">آخر تحديث: 3 ديسمبر 2026 · المسؤول عن البيانات: Uğur Demiröz (HookahMap) · <a href="mailto:support@hookahmap.app">support@hookahmap.app</a></p>
+<p>يمكنك استخدام HookahMap دون حساب. إذا أنشأت حسابًا فإننا نعالج فقط ما يحتاجه التطبيق ليعمل. لا نبيع بياناتك ولا نبني ملفات إعلانية عنك.</p>
+<h2>1. البيانات التي نعالجها</h2>
+<table>
+<tr><th>البيانات</th><th>الغرض</th></tr>
+<tr><td>الحساب: البريد الإلكتروني؛ والمعرّف الذي تقدمه Apple أو Google عند تسجيل الدخول بهما</td><td>تسجيل دخولك وحماية حسابك</td></tr>
+<tr><td>الملف الشخصي: اسم ظاهر اختياري، اللغة</td><td>عرض التطبيق بما يناسبك</td></tr>
+<tr><td>الأماكن المحفوظة والرحلات وتسجيلات الحضور (المكان، الوقت، التقييم، وسوم الأجواء، ملاحظة خاصة)</td><td>عرض قوائمك وجوازك؛ ودقة معلومات الأماكن (الأرقام الإجمالية فقط علنية)</td></tr>
+<tr><td>الموقع (فقط إذا سمحت بذلك)</td><td>عرض الأماكن القريبة والتأكد من وجودك في المكان عند تسجيل الحضور. تُستخدم إحداثياتك لحساب المسافة فقط ولا تُحفظ. لا تتبع في الخلفية.</td></tr>
+<tr><td>الصور واقتراحات الأماكن وبلاغات المشكلات التي ترسلها</td><td>تحسين صفحات الأماكن وتصحيح الأخطاء</td></tr>
+<tr><td>طلبات ملكية الأماكن: بريد التواصل، الهاتف، الإثبات</td><td>التحقق من الملكية</td></tr>
+<tr><td>التصويت الجماعي: اسم اختياري ومفتاح عشوائي للجهاز</td><td>احتساب صوتك وإتاحة تغييره</td></tr>
+<tr><td>إحصاءات الاستخدام وتقارير الأعطال (فقط بموافقتك)</td><td>تحسين التطبيق. لا تُجمع معرّفات الإعلانات.</td></tr>
+<tr><td>رمز الإشعارات (فقط إذا فعّلت الإشعارات)</td><td>إرسال إشعارات مثل تذكيرات الرحلات</td></tr>
+</table>
+<h2>2. مزوّدو الخدمات</h2>
+<ul>
+<li><strong>Supabase</strong>: قاعدة البيانات وتخزين الملفات (خوادم في الولايات المتحدة)</li>
+<li><strong>AppMetrica</strong>: إحصاءات الاستخدام وتقارير الأعطال بموافقتك فقط</li>
+<li><strong>Apple</strong> و<strong>Google</strong>: تسجيل الدخول؛ <strong>Expo</strong>: إيصال الإشعارات</li>
+<li><strong>Geoapify</strong>: صور الخريطة (يصل عنوان IP الخاص بك إلى هذه الخدمة أثناء عرض الخريطة)</li>
+<li><strong>Vercel</strong>: استضافة الموقع</li>
+</ul>
+<p>يعالج هؤلاء المزوّدون البيانات نيابةً عنا وفي حدود عقودهم فقط. بعض الخوادم خارج تركيا والاتحاد الأوروبي؛ ويستند النقل إلى البنود التعاقدية القياسية لهؤلاء المزوّدين.</p>
+<h2>3. مدة الاحتفاظ</h2>
+<p>نحتفظ ببياناتك ما دام حسابك قائمًا. عند حذف الحساب تُحذف بياناتك الشخصية وتسجيلات حضورك ومحفوظاتك وصورك. السجلات التي يلزمنا القانون بالاحتفاظ بها (مثل سجلات الدفع) تُحفظ للمدة القانونية.</p>
+<h2>4. حقوقك (GDPR وKVKK)</h2>
+<p>يحق لك الوصول إلى بياناتك وتصحيحها وحذفها والاعتراض على معالجتها وطلب نسخة منها. يمكنك حذف حسابك بنفسك من التطبيق: <strong>الجواز ← حذف الحساب</strong>. لأي طلب آخر راسلنا على <a href="mailto:support@hookahmap.app">support@hookahmap.app</a>، ونرد خلال 30 يومًا. ويمكنك أيضًا تقديم شكوى إلى هيئة حماية البيانات في بلدك.</p>
+<h2>5. الأطفال</h2>
+<p>HookahMap غير موجّه لمن هم دون 18 عامًا ولا يجمع بياناتهم عن علم.</p>
+<h2>6. التغييرات</h2>
+<p>قد نحدّث هذه السياسة وسنعلن التغييرات المهمة في التطبيق.</p>
+</article>
+</div></section></main>
+<footer class="foot"><div class="wrap"><div><a class="brand" href="/"><img src="/assets/mark-ember.png" alt="" width="24" height="24">HookahMap</a><p class="age" data-i18n="age">For adults 18+. Hookah and tobacco products are harmful to health.</p><p class="age">© 2026 HookahMap · Tulpara</p></div><nav><a href="/cities.html" data-i18n="navCities">Cities</a><a href="/terms.html" data-i18n="footTerms">Terms</a><a href="/privacy.html" data-i18n="footPrivacy">Privacy</a><a href="/delete-account.html" data-i18n="footDelete">Delete account</a><a href="mailto:support@hookahmap.app" data-i18n="footContact">Contact</a></nav></div></footer>
 </body>
 </html>

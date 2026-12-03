@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /p/
+Disallow: /c/
+Sitemap: https://www.hookahmap.app/sitemap.xml

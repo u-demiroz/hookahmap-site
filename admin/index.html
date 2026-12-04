@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HookahMap · Yönetim</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/assets/mark-gold.png" alt=""><span>HookahMap <em>Yönetim</em></span></div>
+  <div id="who" class="who" hidden><span id="whoEmail"></span><button id="logout" class="btn ghost sm">Çıkış</button></div>
+</header>
+
+<main>
+  <section id="login" class="card narrow" hidden>
+    <h1>Yönetici girişi</h1>
+    <p class="mute">Yönetici hesabının e-postasına 6 haneli bir kod göndereceğiz.</p>
+    <form id="emailForm">
+      <label>E-posta<input id="email" type="email" autocomplete="email" required></label>
+      <button class="btn" type="submit">Kod gönder</button>
+    </form>
+    <form id="codeForm" hidden>
+      <label>Kod<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>
+      <button class="btn" type="submit">Giriş yap</button>
+      <button class="btn ghost" type="button" id="back">Geri</button>
+    </form>
+    <p id="loginMsg" class="msg"></p>
+  </section>
+
+  <section id="denied" class="card narrow" hidden>
+    <h1>Yetki yok</h1>
+    <p class="mute">Bu hesap yönetici değil. Supabase'de hesabına yönetici rolü verildikten sonra çıkış yapıp tekrar gir.</p>
+  </section>
+
+  <section id="app" hidden>
+    <nav id="tabs" class="tabs"></nav>
+    <div id="view"></div>
+  </section>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="/hm/config.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

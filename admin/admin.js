@@ -88,9 +88,10 @@
   // ── tabs ─────────────────────────────────────────────────────────────────────────────────
   const TABS = [
     ['overview', 'Özet'], ['suggestions', 'Mekân önerileri'], ['claims', 'Sahiplenme'], ['photos', 'Fotoğraflar'],
-    ['reports', 'Bildirimler'], ['changes', 'Düzenlemeler'], ['memberships', 'Üyelikler'], ['history', 'Geçmiş'],
+    ['reports', 'Bildirimler'], ['changes', 'Düzenlemeler'], ['memberships', 'Üyelikler'], ['review', 'Gözden geçir'], ['history', 'Geçmiş'],
   ];
   let current = 'overview';
+  let reviewMin = 40;
   let counts = {};
   function renderTabs() {
     $('tabs').innerHTML = TABS.map(([k, label]) => {
@@ -112,6 +113,15 @@
     const v = $('view');
     if (current === 'overview') return void (v.innerHTML = overview(o));
     if (current === 'history') return void (v.innerHTML = history(await rpc('admin_history', { p_limit: 100 })));
+    if (current === 'review') {
+      v.innerHTML = empty('Yükleniyor…');
+      try {
+        v.innerHTML = review(await rpc('admin_suspicious', { p_limit: 100, p_min_score: reviewMin }));
+      } catch (e) {
+        v.innerHTML = review(null, e.message);
+      }
+      return;
+    }
     const items = await rpc('admin_queue', { p_kind: current, p_limit: 100 });
     v.innerHTML = (RENDER[current])(items);
   }
@@ -219,6 +229,29 @@
         <td>${x.last_payment ? esc(`${x.last_payment.amount} ${x.last_payment.currency} · ${fmtDay(x.last_payment.at)}`) : '—'}</td></tr>`).join('')}</table>` : empty('Henüz üyelik yok.')}`,
   };
 
+  // Suspicion score (migration 0033/0037): read-only list, nothing is hidden by the score (8 Dec decision).
+  const SIGNAL = {
+    chain: 'zincir', tobacco_or_vape_shop: 'tekel / vape', other_business: 'başka iş türü', hookah_word: 'isimde nargile',
+    refuting_evidence: 'aleyhte web kanıtı', user_report: 'açık bildirim', website_unreachable: 'web sitesi açılmıyor',
+    disputed: 'tartışmalı', quarantined: 'karantinada',
+  };
+  function review(xs, error) {
+    const opts = [40, 60, 80].map((n) => `<option value="${n}"${n === reviewMin ? ' selected' : ''}>${n}+</option>`).join('');
+    const head = `<div class="card"><h2>Gözden geçir: şüpheli mekânlar</h2>
+      <p class="mute">Adı veya kanıtı nargile mekânı olmadığını düşündüren, doğrulanmamış mekânlar (en şüpheli üstte, en fazla 100). Puan hiçbir mekânı gizlemez; listede ve aramada bunlar zaten en altta. Yanlış olduğundan eminsen mekânı harita bağlantısından kontrol et; kaldırmak için uygulamadan "nargile yok" bildirimi gönderip Bildirimler sekmesinden kapatabilirsin.</p>
+      <div class="row"><label>En düşük puan<select id="reviewMin">${opts}</select></label></div></div>`;
+    if (error) return head + empty(`Liste alınamadı: ${error}`);
+    if (!xs || !xs.length) return head + empty('Bu puanın üstünde mekân yok.');
+    return head + `<table><tr><th>Puan</th><th>Mekân</th><th>Yer</th><th>Sinyaller</th><th></th></tr>${xs.map((x) => {
+      const m = mapLink(x.lat, x.lng);
+      const q = `https://www.google.com/search?q=${encodeURIComponent([x.name, x.city].filter(Boolean).join(' '))}`;
+      return `<tr><td><b>${esc(x.score)}</b></td><td>${esc(x.name)} <span class="pill">${esc(x.outcome)}</span></td>
+        <td class="dim">${esc([x.city, x.country].filter(Boolean).join(', '))}</td>
+        <td>${(x.signals || []).map((g) => `<span class="pill">${esc(SIGNAL[g] || g)}</span>`).join(' ')}</td>
+        <td class="dim">${m ? `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer">Harita</a> · ` : ''}<a href="${esc(q)}" target="_blank" rel="noopener noreferrer">Ara</a></td></tr>`;
+    }).join('')}</table>`;
+  }
+
   function history(xs) {
     const label = {
       'suggestion.approve': 'Öneri onaylandı', 'suggestion.reject': 'Öneri reddedildi', 'claim.approve': 'Sahiplenme onaylandı',
@@ -277,6 +310,9 @@
         b.disabled = false;
       }
     }
+  });
+  $('view').addEventListener('change', (e) => {
+    if (e.target.id === 'reviewMin') { reviewMin = Number(e.target.value) || 40; refresh(); }
   });
   $('view').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.id === 'vq') { e.preventDefault(); $('vqBtn').click(); }

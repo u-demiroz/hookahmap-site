@@ -116,3 +116,4 @@ html[lang=tr] [data-l=tr],html[lang=en] [data-l=en],html[lang=ru] [data-l=ru],ht
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 .foot nav{display:flex;flex-wrap:wrap;gap:18px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
 .age{font-size:13px;margin-top:6px}
+.foot .kunye{flex-basis:100%;font-size:13px;line-height:1.7}.foot .kunye h2{font:600 13px/20px var(--font-sans);color:var(--ink-dim);margin:0 0 2px}.foot .kunye p{margin:0}

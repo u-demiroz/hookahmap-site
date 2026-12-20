@@ -29,6 +29,9 @@
     change_not_pending: 'Bu düzenleme zaten karara bağlanmış.',
     venue_not_found: 'Mekân bulunamadı.',
     invalid_days: 'Gün sayısı 1–366 arasında olmalı.',
+    bad_reason: 'Geçersiz gerekçe.',
+    venue_already_hidden: 'Bu mekân zaten haritadan kaldırılmış.',
+    post_not_found: 'Duyuru bulunamadı.',
   };
 
   // ── auth (Supabase GoTrue REST) ──────────────────────────────────────────────────────────
@@ -88,7 +91,7 @@
   // ── tabs ─────────────────────────────────────────────────────────────────────────────────
   const TABS = [
     ['overview', 'Özet'], ['suggestions', 'Mekân önerileri'], ['claims', 'Sahiplenme'], ['photos', 'Fotoğraflar'],
-    ['reports', 'Bildirimler'], ['changes', 'Düzenlemeler'], ['memberships', 'Üyelikler'], ['review', 'Gözden geçir'], ['history', 'Geçmiş'],
+    ['reports', 'Bildirimler'], ['changes', 'Düzenlemeler'], ['memberships', 'Üyelikler'], ['posts', 'Duyurular'], ['review', 'Gözden geçir'], ['history', 'Geçmiş'],
   ];
   let current = 'overview';
   let reviewMin = 40;
@@ -119,6 +122,15 @@
         v.innerHTML = review(await rpc('admin_suspicious', { p_limit: 100, p_min_score: reviewMin }));
       } catch (e) {
         v.innerHTML = review(null, e.message);
+      }
+      return;
+    }
+    if (current === 'posts') {
+      v.innerHTML = empty('Yükleniyor…');
+      try {
+        v.innerHTML = posts(await rpc('admin_posts', { p_limit: 100, p_include_hidden: true }));
+      } catch (e) {
+        v.innerHTML = posts(null, e.message);
       }
       return;
     }
@@ -238,18 +250,39 @@
   function review(xs, error) {
     const opts = [40, 60, 80].map((n) => `<option value="${n}"${n === reviewMin ? ' selected' : ''}>${n}+</option>`).join('');
     const head = `<div class="card"><h2>Gözden geçir: şüpheli mekânlar</h2>
-      <p class="mute">Adı veya kanıtı nargile mekânı olmadığını düşündüren, doğrulanmamış mekânlar (en şüpheli üstte, en fazla 100). Puan hiçbir mekânı gizlemez; listede ve aramada bunlar zaten en altta. Yanlış olduğundan eminsen mekânı harita bağlantısından kontrol et; kaldırmak için uygulamadan "nargile yok" bildirimi gönderip Bildirimler sekmesinden kapatabilirsin.</p>
+      <p class="mute">Adı veya kanıtı nargile mekânı olmadığını düşündüren, doğrulanmamış mekânlar (en şüpheli üstte, en fazla 100). Puan hiçbir mekânı gizlemez; listede ve aramada bunlar zaten en altta. Harita ve arama bağlantısından kontrol et; yanlış olduğundan eminsen satırdaki düğmeyle haritadan kaldır (gerekçe kaydedilir, Geçmiş sekmesinden geri açılabilir).</p>
       <div class="row"><label>En düşük puan<select id="reviewMin">${opts}</select></label></div></div>`;
     if (error) return head + empty(`Liste alınamadı: ${error}`);
     if (!xs || !xs.length) return head + empty('Bu puanın üstünde mekân yok.');
-    return head + `<table><tr><th>Puan</th><th>Mekân</th><th>Yer</th><th>Sinyaller</th><th></th></tr>${xs.map((x) => {
+    return head + `<table><tr><th>Puan</th><th>Mekân</th><th>Yer</th><th>Sinyaller</th><th></th><th>Haritadan kaldır</th></tr>${xs.map((x) => {
       const m = mapLink(x.lat, x.lng);
       const q = `https://www.google.com/search?q=${encodeURIComponent([x.name, x.city].filter(Boolean).join(' '))}`;
       return `<tr><td><b>${esc(x.score)}</b></td><td>${esc(x.name)} <span class="pill">${esc(x.outcome)}</span></td>
         <td class="dim">${esc([x.city, x.country].filter(Boolean).join(', '))}</td>
         <td>${(x.signals || []).map((g) => `<span class="pill">${esc(SIGNAL[g] || g)}</span>`).join(' ')}</td>
-        <td class="dim">${m ? `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer">Harita</a> · ` : ''}<a href="${esc(q)}" target="_blank" rel="noopener noreferrer">Ara</a></td></tr>`;
+        <td class="dim">${m ? `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer">Harita</a> · ` : ''}<a href="${esc(q)}" target="_blank" rel="noopener noreferrer">Ara</a></td>
+        <td class="actions">${Object.entries(MARK).map(([k, l]) => `<button class="btn no sm" data-do="mark" data-id="${esc(x.id)}" data-a="${k}" data-name="${esc(x.name)}">${esc(l)}</button>`).join(' ')}</td></tr>`;
     }).join('')}</table>`;
+  }
+  // admin_mark_venue reasons (migration 0040)
+  const MARK = { no_hookah: 'Nargile yok', closed: 'Kapanmış', not_a_venue: 'Mekân değil' };
+
+  // Owner posts (events / announcements), migration 0040. Hidden posts stay listed so they can be restored.
+  function posts(xs, error) {
+    const head = `<div class="card"><h2>Mekân duyuruları</h2>
+      <p class="mute">Mekân sahiplerinin yayınladığı etkinlik ve duyurular (en yeni üstte, en fazla 100). Kural: tütün markası, aroma, fiyat veya indirim yok. Kural dışı olanı gizle; gizlenen duyuruyu mekân sahibi geri açamaz.</p></div>`;
+    if (error) return head + empty(`Liste alınamadı: ${error}`);
+    if (!xs || !xs.length) return head + empty('Henüz duyuru yok.');
+    return head + `<div class="list">${xs.map((x) => `
+      <div class="item"><div>
+        <h3>${esc(x.title)} <span class="pill">${x.kind === 'event' ? 'Etkinlik' : 'Duyuru'}</span>${x.hidden ? ' <span class="pill">gizli</span>' : ''}</h3>
+        <div class="meta">${esc(x.venue)}${x.city ? ` · ${esc(x.city)}` : ''} · ${esc(fmtDate(x.created_at))}${x.starts_at ? ` · başlangıç ${esc(fmtDate(x.starts_at))}` : ''}</div>
+        <p>${esc(x.body || '')}</p>
+      </div><div class="actions">${note(x.id)}
+        ${x.hidden
+          ? `<button class="btn ghost sm" data-do="post" data-id="${esc(x.id)}" data-ok="0">Geri aç</button>`
+          : `<button class="btn no sm" data-do="post" data-id="${esc(x.id)}" data-ok="1">Gizle</button>`}
+      </div></div>`).join('')}</div>`;
   }
 
   function history(xs) {
@@ -258,8 +291,16 @@
       'claim.reject': 'Sahiplenme reddedildi', 'photo.approve': 'Fotoğraf yayınlandı', 'photo.reject': 'Fotoğraf reddedildi',
       'report.hide_venue': 'Mekân kaldırıldı', 'report.resolve': 'Bildirim kapatıldı', 'report.dismiss': 'Bildirim yanlış bulundu',
       'change.approve': 'Düzenleme uygulandı', 'change.reject': 'Düzenleme reddedildi', 'venue.unhide': 'Mekân geri açıldı',
+      'venue.mark': 'Mekân kaldırıldı (gözden geçir)', 'post.hide': 'Duyuru gizlendi', 'post.unhide': 'Duyuru geri açıldı',
     };
-    return xs.length ? `<table><tr><th>Zaman</th><th>İşlem</th><th>Not</th></tr>${xs.map((x) => `<tr><td>${esc(fmtDate(x.at))}</td><td>${esc(label[x.action] || x.action)}</td><td>${esc(x.detail?.note || '')}</td></tr>`).join('')}</table>` : empty('Henüz işlem yok.');
+    // venue.mark targets the venue; report.hide_venue targets the report and carries venue_id in detail
+    const venueOf = (x) => (x.action === 'venue.mark' ? x.target : x.action === 'report.hide_venue' ? x.detail?.venue_id : null);
+    return xs.length ? `<table><tr><th>Zaman</th><th>İşlem</th><th>Not</th><th></th></tr>${xs.map((x) => {
+      const vid = venueOf(x);
+      const what = x.action === 'venue.mark' ? [x.detail?.name, MARK[x.detail?.reason]].filter(Boolean).join(' · ') : '';
+      return `<tr><td>${esc(fmtDate(x.at))}</td><td>${esc(label[x.action] || x.action)}${what ? ` <span class="dim">${esc(what)}</span>` : ''}</td><td>${esc(x.detail?.note || '')}</td>
+        <td>${vid ? `<button class="btn ghost sm" data-do="unhide" data-id="${esc(vid)}">Geri aç</button>` : ''}</td></tr>`;
+    }).join('')}</table>` : empty('Henüz işlem yok.');
   }
 
   // ── actions ──────────────────────────────────────────────────────────────────────────────
@@ -280,6 +321,13 @@
       case 'report':
         if (b.dataset.a === 'hide_venue' && !confirm('Mekân haritadan kaldırılacak. Emin misin?')) return;
         return act(b, 'admin_resolve_report', { p_report: id, p_action: b.dataset.a, p_note: n }, 'Bildirim kapatıldı.');
+      case 'mark':
+        if (!confirm(`"${b.dataset.name}" haritadan kaldırılacak (${MARK[b.dataset.a] || b.dataset.a}). Emin misin?`)) return;
+        return act(b, 'admin_mark_venue', { p_venue: id, p_reason: b.dataset.a, p_note: null }, 'Mekân haritadan kaldırıldı.');
+      case 'unhide':
+        if (!confirm('Mekân haritaya geri dönecek. Emin misin?')) return;
+        return act(b, 'admin_unhide_venue', { p_venue: id }, 'Mekân haritaya geri döndü.');
+      case 'post': return act(b, 'admin_hide_post', { p_post: id, p_hidden: ok, p_note: n }, ok ? 'Duyuru gizlendi.' : 'Duyuru geri açıldı.');
       case 'change': return act(b, 'admin_decide_change', { p_change: id, p_approve: ok, p_note: n }, ok ? 'Düzenleme uygulandı.' : 'Düzenleme reddedildi.');
       case 'pick':
         payVenueId = id;

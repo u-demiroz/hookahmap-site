@@ -107,6 +107,7 @@ section{padding:72px 0}
 .doc table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:15px}
 .doc th,.doc td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--hairline);vertical-align:top;color:var(--ink-dim)}
 .doc th{color:var(--ink);font-weight:700}
+@media (max-width:560px){.doc table{font-size:14px}.doc th,.doc td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto}}
 .note{padding:16px 18px;border:1px solid var(--hairline);border-radius:var(--r-md);background:var(--surface);margin:24px 0}
 [data-l]{display:none}
 html[lang=tr] [data-l=tr],html[lang=en] [data-l=en],html[lang=ru] [data-l=ru],html[lang=ar] [data-l=ar]{display:block}

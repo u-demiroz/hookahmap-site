@@ -1,4 +1,4 @@
-// HookahMap admin panel. No libraries: Supabase Auth (email code) + RPC over fetch.
+// HookahMap admin panel. No libraries: Supabase Auth (email + password, owner decision 23 Dec 2026) + RPC over fetch.
 // Every action is a SECURITY DEFINER function that checks the admin role server-side; this page only renders.
 (() => {
   'use strict';
@@ -47,7 +47,8 @@
   }
   function save(s) {
     session = s ? { access_token: s.access_token, refresh_token: s.refresh_token, expires_at: Date.now() + (s.expires_in || 3600) * 1000, email: s.user?.email ?? session?.email } : null;
-    try { s ? sessionStorage.setItem(SKEY, JSON.stringify(session)) : sessionStorage.removeItem(SKEY); } catch { /* private mode */ }
+    // localStorage: the owner stays signed in on this browser (refresh token) until Çıkış; owner asked not to log in every time.
+    try { s ? localStorage.setItem(SKEY, JSON.stringify(session)) : localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); } catch { /* private mode */ }
   }
   async function token() {
     if (!session) throw new Error('signed_out');
@@ -376,25 +377,15 @@
     e.preventDefault();
     $('loginMsg').textContent = '';
     try {
-      await auth('otp', { email: $('email').value.trim(), create_user: false });
-      $('emailForm').hidden = true;
-      $('codeForm').hidden = false;
-      $('code').focus();
-    } catch (err) {
-      $('loginMsg').textContent = /signups not allowed|not found/i.test(err.message) ? 'Bu e-postayla bir hesap yok.' : err.message;
-    }
-  });
-  $('codeForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    $('loginMsg').textContent = '';
-    try {
-      save(await auth('verify', { type: 'email', email: $('email').value.trim(), token: $('code').value.trim() }));
+      save(await auth('token?grant_type=password', { email: $('email').value.trim(), password: $('password').value }));
+      $('password').value = '';
       await start();
-    } catch {
-      $('loginMsg').textContent = 'Kod hatalı ya da süresi dolmuş.';
+    } catch (err) {
+      $('loginMsg').textContent = /invalid login credentials|invalid_grant|400/i.test(err.message)
+        ? 'E-posta ya da şifre hatalı. Şifreyi unuttuysan uygulamadan sıfırla.'
+        : err.message;
     }
   });
-  $('back').addEventListener('click', () => { $('codeForm').hidden = true; $('emailForm').hidden = false; });
   $('logout').addEventListener('click', async () => {
     try { await fetch(`${C.supabaseUrl}/auth/v1/logout`, { method: 'POST', headers: { apikey: C.publishableKey, authorization: `Bearer ${session.access_token}` } }); } catch { /* ignore */ }
     save(null);
@@ -412,6 +403,6 @@
       show('login');
     }
   }
-  try { session = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch { session = null; }
+  try { session = JSON.parse(localStorage.getItem(SKEY) || sessionStorage.getItem(SKEY) || 'null'); } catch { session = null; }
   session ? start() : show('login');
 })();

@@ -17,15 +17,11 @@
 <main>
   <section id="login" class="card narrow" hidden>
     <h1>Yönetici girişi</h1>
-    <p class="mute">Yönetici hesabının e-postasına 6 haneli bir kod göndereceğiz.</p>
+    <p class="mute">HookahMap uygulamasındaki e-posta ve şifrenle gir. Bu tarayıcıda açık kalır; çıkmak için sağ üstte Çıkış.</p>
     <form id="emailForm">
-      <label>E-posta<input id="email" type="email" autocomplete="email" required></label>
-      <button class="btn" type="submit">Kod gönder</button>
-    </form>
-    <form id="codeForm" hidden>
-      <label>Kod<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>
+      <label>E-posta<input id="email" type="email" autocomplete="username" required></label>
+      <label>Şifre<input id="password" type="password" autocomplete="current-password" required></label>
       <button class="btn" type="submit">Giriş yap</button>
-      <button class="btn ghost" type="button" id="back">Geri</button>
     </form>
     <p id="loginMsg" class="msg"></p>
   </section>

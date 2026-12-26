@@ -32,6 +32,7 @@
     bad_reason: 'Geçersiz gerekçe.',
     venue_already_hidden: 'Bu mekân zaten haritadan kaldırılmış.',
     post_not_found: 'Duyuru bulunamadı.',
+    not_found: 'Kayıt bulunamadı.',
   };
 
   // ── auth (Supabase GoTrue REST) ──────────────────────────────────────────────────────────
@@ -92,7 +93,7 @@
   // ── tabs ─────────────────────────────────────────────────────────────────────────────────
   const TABS = [
     ['overview', 'Özet'], ['suggestions', 'Mekân önerileri'], ['claims', 'Sahiplenme'], ['photos', 'Fotoğraflar'],
-    ['reports', 'Bildirimler'], ['changes', 'Düzenlemeler'], ['memberships', 'Üyelikler'], ['posts', 'Duyurular'], ['review', 'Gözden geçir'], ['history', 'Geçmiş'],
+    ['reports', 'Bildirimler'], ['changes', 'Düzenlemeler'], ['memberships', 'Üyelikler'], ['posts', 'Duyurular'], ['contacts', 'İletişim'], ['review', 'Gözden geçir'], ['history', 'Geçmiş'],
   ];
   let current = 'overview';
   let reviewMin = 40;
@@ -132,6 +133,15 @@
         v.innerHTML = posts(await rpc('admin_posts', { p_limit: 100, p_include_hidden: true }));
       } catch (e) {
         v.innerHTML = posts(null, e.message);
+      }
+      return;
+    }
+    if (current === 'contacts') {
+      v.innerHTML = empty('Yükleniyor…');
+      try {
+        v.innerHTML = contacts(await rpc('admin_venue_contact_changes', { p_limit: 100 }));
+      } catch (e) {
+        v.innerHTML = contacts(null, e.message);
       }
       return;
     }
@@ -286,6 +296,30 @@
       </div></div>`).join('')}</div>`;
   }
 
+  // Contact details (phone / website / Instagram) that venue managers changed directly (0046, no approval step).
+  // Each row can be undone: the server puts back the values from before that row (none = research values again).
+  const CONTACT_KEYS = [['phone', 'Telefon'], ['website', 'Web'], ['instagram', 'Instagram']];
+  function contactCell(vals, other) {
+    if (vals == null) return '<span class="dim">araştırma bilgisi</span>';
+    return CONTACT_KEYS.map(([k, l]) => {
+      const val = vals[k] || '—';
+      const changed = other !== undefined && (other == null || (other[k] || null) !== (vals[k] || null));
+      return `<div${changed ? '' : ' class="dim"'}>${esc(l)}: ${changed ? `<b>${esc(val)}</b>` : esc(val)}</div>`;
+    }).join('');
+  }
+  function contacts(xs, err) {
+    const head = `<p class="mute">Onaylı mekân yöneticileri telefon, web sitesi ve Instagram'ı onaysız değiştirir (karar 24 Ara). Yanlış ya da kötü niyetli bir değişikliği <b>Geri al</b> ile o değişiklikten önceki hâline döndür; önceden yöneticinin girdiği bilgi yoksa mekân araştırmadan gelen bilgiye döner. Geri alma da listeye yazılır.</p>`;
+    if (err) return head + empty(`Liste açılamadı: ${err} (migration 0046 uygulanmış mı?)`);
+    if (!xs.length) return head + empty('Henüz iletişim değişikliği yok.');
+    return head + `<table><tr><th>Zaman</th><th>Mekân</th><th>Kim</th><th>Önce</th><th>Sonra</th><th></th></tr>${xs.map((x) => `<tr>
+      <td>${esc(fmtDate(x.created_at))}</td>
+      <td>${esc(x.venue_name || '—')}</td>
+      <td>${x.action === 'revert' ? '<span class="pill">geri alma</span>' : x.by_admin ? '<span class="pill">admin / eski yönetici</span>' : '<span class="pill v">mekân yöneticisi</span>'}</td>
+      <td>${contactCell(x.old_values)}</td>
+      <td>${contactCell(x.new_values, x.old_values)}</td>
+      <td><button class="btn ghost sm" data-do="contact" data-id="${esc(x.id)}" data-name="${esc(x.venue_name || '')}">Geri al</button></td></tr>`).join('')}</table>`;
+  }
+
   function history(xs) {
     const label = {
       'suggestion.approve': 'Öneri onaylandı', 'suggestion.reject': 'Öneri reddedildi', 'claim.approve': 'Sahiplenme onaylandı',
@@ -325,6 +359,9 @@
       case 'mark':
         if (!confirm(`"${b.dataset.name}" haritadan kaldırılacak (${MARK[b.dataset.a] || b.dataset.a}). Emin misin?`)) return;
         return act(b, 'admin_mark_venue', { p_venue: id, p_reason: b.dataset.a, p_note: null }, 'Mekân haritadan kaldırıldı.');
+      case 'contact':
+        if (!confirm(`"${b.dataset.name}" iletişim bilgisi bu değişiklikten önceki hâline dönecek. Emin misin?`)) return;
+        return act(b, 'admin_revert_venue_contact', { p_id: Number(id) }, 'İletişim bilgisi geri alındı.');
       case 'unhide':
         if (!confirm('Mekân haritaya geri dönecek. Emin misin?')) return;
         return act(b, 'admin_unhide_venue', { p_venue: id }, 'Mekân haritaya geri döndü.');

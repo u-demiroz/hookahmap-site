@@ -18,3 +18,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scripts/sitemap.test.mjs
+      - run: for f in admin/admin.js hm/*.js; do node --check "$f"; done

@@ -1,0 +1,62 @@
+# Weekly: rebuild sitemap.xml with the city pages (public cities_v data, publishable key from
+# hm/config.js) and, if it changed, put it on the auto/sitemap branch and open a PR to main.
+# Nothing goes live by itself: merging the PR (= deploy) stays with the owner.
+name: sitemap
+
+on:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays 04:17 UTC (07:17 Istanbul)
+  workflow_dispatch:
+    inputs:
+      min_venues:
+        description: 'Only list cities with at least this many venues'
+        default: '3'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sitemap
+  cancel-in-progress: false
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0 # lastmod of static pages comes from git log
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: '22'
+      - run: node --test scripts/sitemap.test.mjs
+      - name: Build sitemap.xml
+        env:
+          MIN_VENUES: ${{ github.event.inputs.min_venues || '3' }}
+        run: node scripts/build-sitemap.mjs
+      - run: node --test scripts/sitemap.test.mjs # the new file must pass the same checks
+      - name: Push to auto/sitemap and open a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- sitemap.xml; then
+            echo "sitemap.xml unchanged" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C auto/sitemap
+          git add sitemap.xml
+          git commit -m "sitemap: city pages ($(grep -c '/city/' sitemap.xml))"
+          git push --force origin auto/sitemap
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:auto/sitemap" --jq length)
+          if [ "$open" != "0" ]; then
+            echo "Updated the open auto/sitemap PR" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f head=auto/sitemap -f base=main \
+               -f title='Site haritası: şehir sayfaları (otomatik)' \
+               -f body='Haftalık iş akışı sitemap.xml dosyasını herkese açık şehir listesinden yeniden yazdı. Birleştirince canlıya çıkar.'; then
+            echo "Could not open the PR (repo setting: Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests'). The branch auto/sitemap is pushed; open the PR by hand." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

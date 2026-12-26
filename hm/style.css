@@ -16,3 +16,4 @@ h1{font:600 34px/1.15 "Playfair Display",Georgia,serif;margin:28px 0 8px}html[la
 input{width:100%;height:48px;background:var(--surface-2);color:var(--ink);border:1px solid var(--hairline);border-radius:12px;padding:0 14px;font:400 16px Inter,sans-serif;margin-top:14px}
 ul{padding:0;list-style:none}li a{color:var(--ink);text-decoration:none}
 .stores{margin-top:8px}
+.owner{margin-top:28px}.owner p{margin:0}

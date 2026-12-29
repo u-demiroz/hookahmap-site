@@ -17,5 +17,5 @@ jobs:
       - uses: actions/setup-node@v4.1.0
         with:
           node-version: '22'
-      - run: node --test scripts/sitemap.test.mjs
+      - run: node --test scripts/sitemap.test.mjs scripts/fonts.test.mjs
       - run: for f in admin/admin.js hm/*.js; do node --check "$f"; done

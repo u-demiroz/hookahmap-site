@@ -97,6 +97,7 @@
   ];
   let current = 'overview';
   let reviewMin = 40;
+  let reviewSignal = ''; // 0052: list only venues carrying this signal (all scores)
   let counts = {};
   function renderTabs() {
     $('tabs').innerHTML = TABS.map(([k, label]) => {
@@ -121,7 +122,11 @@
     if (current === 'review') {
       v.innerHTML = empty('Yükleniyor…');
       try {
-        v.innerHTML = review(await rpc('admin_suspicious', { p_limit: 100, p_min_score: reviewMin }));
+        // Without a filter the call stays as before 0052 (works on a database without that migration too).
+        const args = reviewSignal
+          ? { p_limit: 100, p_min_score: 1, p_signal: reviewSignal }
+          : { p_limit: 100, p_min_score: reviewMin };
+        v.innerHTML = review(await rpc('admin_suspicious', args));
       } catch (e) {
         v.innerHTML = review(null, e.message);
       }
@@ -258,13 +263,19 @@
     refuting_evidence: 'aleyhte web kanıtı', user_report: 'açık bildirim', website_unreachable: 'web sitesi açılmıyor',
     disputed: 'tartışmalı', quarantined: 'karantinada',
   };
+  // Signals the review list can be filtered by (same list as the server's check in 0052; hookah_word lowers the score).
+  const REVIEW_FILTERS = ['website_unreachable', 'user_report', 'refuting_evidence', 'other_business', 'chain', 'tobacco_or_vape_shop', 'disputed', 'quarantined'];
   function review(xs, error) {
     const opts = [40, 60, 80].map((n) => `<option value="${n}"${n === reviewMin ? ' selected' : ''}>${n}+</option>`).join('');
+    const sigOpts = [['', 'Hepsi (puana göre)'], ...REVIEW_FILTERS.map((k) => [k, SIGNAL[k]])]
+      .map(([k, l]) => `<option value="${esc(k)}"${k === reviewSignal ? ' selected' : ''}>${esc(l)}</option>`).join('');
     const head = `<div class="card"><h2>Gözden geçir: şüpheli mekânlar</h2>
       <p class="mute">Adı veya kanıtı nargile mekânı olmadığını düşündüren, doğrulanmamış mekânlar (en şüpheli üstte, en fazla 100). Puan hiçbir mekânı gizlemez; listede ve aramada bunlar zaten en altta. Harita ve arama bağlantısından kontrol et; yanlış olduğundan eminsen satırdaki düğmeyle haritadan kaldır (gerekçe kaydedilir, Geçmiş sekmesinden geri açılabilir).</p>
-      <div class="row"><label>En düşük puan<select id="reviewMin">${opts}</select></label></div></div>`;
-    if (error) return head + empty(`Liste alınamadı: ${error}`);
-    if (!xs || !xs.length) return head + empty('Bu puanın üstünde mekân yok.');
+      <div class="row"><label>Sinyal<select id="reviewSignal">${sigOpts}</select></label>
+        ${reviewSignal ? '' : `<label>En düşük puan<select id="reviewMin">${opts}</select></label>`}</div>
+      ${reviewSignal ? `<p class="mute">Yalnız "${esc(SIGNAL[reviewSignal] || reviewSignal)}" sinyali olan mekânlar, puan sınırı olmadan (en şüpheli üstte).${reviewSignal === 'website_unreachable' ? ' Web sitesi açılmıyor tek başına kapandı demek değildir (bot engeli, alan adı değişikliği); üstteki satırlarda başka sinyal de var. Haritadan ve aramadan kontrol et.' : ''}</p>` : ''}</div>`;
+    if (error) return head + empty(`Liste alınamadı: ${error}${reviewSignal ? ' (sinyal filtresi için migration 0052 gerekli)' : ''}`);
+    if (!xs || !xs.length) return head + empty(reviewSignal ? 'Bu sinyali taşıyan mekân yok.' : 'Bu puanın üstünde mekân yok.');
     return head + `<table><tr><th>Puan</th><th>Mekân</th><th>Yer</th><th>Sinyaller</th><th></th><th>Haritadan kaldır</th></tr>${xs.map((x) => {
       const m = mapLink(x.lat, x.lng);
       const q = `https://www.google.com/search?q=${encodeURIComponent([x.name, x.city].filter(Boolean).join(' '))}`;
@@ -399,6 +410,7 @@
   });
   $('view').addEventListener('change', (e) => {
     if (e.target.id === 'reviewMin') { reviewMin = Number(e.target.value) || 40; refresh(); }
+    if (e.target.id === 'reviewSignal') { reviewSignal = e.target.value || ''; refresh(); }
   });
   $('view').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.id === 'vq') { e.preventDefault(); $('vqBtn').click(); }

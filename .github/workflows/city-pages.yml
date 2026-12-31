@@ -1,0 +1,61 @@
+# Weekly static HTML for the largest city pages. Opens a PR from auto/city-pages (separate from auto/sitemap);
+# publishing (= merging) is a separate step. Does nothing until the database function exists.
+name: city-pages
+
+on:
+  schedule:
+    - cron: '43 4 * * 1' # Mondays 04:43 UTC (07:43 Istanbul)
+  workflow_dispatch:
+    inputs:
+      min_venues:
+        description: 'Only write cities with at least this many usable venues'
+        default: '3'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: city-pages
+  cancel-in-progress: false
+
+jobs:
+  city-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          ref: main
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: '22'
+      - run: node --test scripts/city-pages.test.mjs
+      - name: Build city pages
+        shell: bash # pipefail: a failed build must fail the step
+        env:
+          MIN_VENUES: ${{ github.event.inputs.min_venues || '3' }}
+        run: node scripts/build-city-pages.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: node --test scripts/city-pages.test.mjs # the new files must pass the same checks
+      - name: Push to auto/city-pages and open a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- city)" ]; then
+            echo "city pages unchanged" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C auto/city-pages
+          git add -A city
+          git commit -m "city pages: $(ls city | wc -l | tr -d ' ') static pages"
+          git push --force origin auto/city-pages
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:auto/city-pages" --jq length)
+          if [ "$open" != "0" ]; then
+            echo "Updated the open auto/city-pages PR" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f head=auto/city-pages -f base=main \
+               -f title='Şehir sayfaları: statik HTML (otomatik)' \
+               -f body='Haftalık iş akışı en büyük şehirlerin sayfalarını herkese açık listeden yeniden yazdı. Birleştirince canlıya çıkar.'; then
+            echo "Could not open the PR; the branch auto/city-pages is pushed, open the PR by hand." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
